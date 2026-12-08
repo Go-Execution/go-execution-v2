@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { createContactRequestEmail, type ContactRequest } from "@/lib/contact-request-email";
+import { sendTikTokServerEvent } from "@/lib/tiktok-events";
 
 export const runtime = "nodejs";
 
@@ -31,6 +32,9 @@ export async function POST(request: Request) {
     service: readField(body.service, 120),
     message: readField(body.message, 4_000),
   };
+  const trackingEventId = readField(body.eventId, 120) || undefined;
+  const trackingTtclid = readField(body.ttclid, 256) || undefined;
+  const trackingPageUrl = readField(body.pageUrl, 500) || undefined;
 
   if (!enquiry.name || !enquiry.phone || !enquiry.service || !enquiry.message || !emailPattern.test(enquiry.email)) {
     return error("Please complete all required fields with valid information.");
@@ -74,6 +78,17 @@ export async function POST(request: Request) {
         text: template.text,
       });
 
+      await sendTikTokServerEvent({
+        request,
+        event: "SubmitForm",
+        eventId: trackingEventId,
+        email: enquiry.email,
+        phone: enquiry.phone,
+        ttclid: trackingTtclid,
+        pageUrl: trackingPageUrl,
+        contentName: enquiry.service,
+      });
+
       return NextResponse.json({ success: true, message: "Thank you—your request has been sent to Justin. We’ll be in touch shortly." });
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : String(err);
@@ -104,6 +119,16 @@ export async function POST(request: Request) {
       });
 
       if (response.ok) {
+        await sendTikTokServerEvent({
+          request,
+          event: "SubmitForm",
+          eventId: trackingEventId,
+          email: enquiry.email,
+          phone: enquiry.phone,
+          ttclid: trackingTtclid,
+          pageUrl: trackingPageUrl,
+          contentName: enquiry.service,
+        });
         return NextResponse.json({ success: true, message: "Thank you—your request has been sent. We’ll be in touch shortly." });
       }
     } catch (err) {

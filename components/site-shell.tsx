@@ -6,6 +6,7 @@ import Link from "next/link";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import { usePathname } from "next/navigation";
+import { createTikTokEventId, getTikTokClickId, trackTikTokClientEvent } from "@/lib/tiktok-client";
 
 const dropdowns = {
   portfolio: [
@@ -489,13 +490,20 @@ export function Footer() {
     setNewsletterStatus("ready"); // Can use 'ready' to show a loading state if we want, but let's just make it simple
     
     try {
+      const eventId = createTikTokEventId();
       const response = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({
+          email,
+          eventId,
+          ttclid: getTikTokClickId(),
+          pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
+        }),
       });
       
       if (response.ok) {
+        trackTikTokClientEvent("Subscribe", { content_type: "product", content_name: "Newsletter Subscription" }, eventId);
         setNewsletterStatus("success");
         form.reset();
       } else {

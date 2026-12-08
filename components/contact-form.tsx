@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import { createTikTokEventId, getTikTokClickId, trackTikTokClientEvent } from "@/lib/tiktok-client";
 
 export function ContactForm({ services }: { services: string[] }) {
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "success">("idle");
@@ -22,6 +23,8 @@ export function ContactForm({ services }: { services: string[] }) {
 
     try {
       const formData = new FormData(form);
+      const eventId = createTikTokEventId();
+      const service = String(formData.get("service") ?? "");
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -29,14 +32,19 @@ export function ContactForm({ services }: { services: string[] }) {
           name: formData.get("name"),
           email: formData.get("email"),
           phone: formData.get("phone"),
-          service: formData.get("service"),
+          service,
           message: formData.get("message"),
           botcheck: formData.get("botcheck"),
+          eventId,
+          ttclid: getTikTokClickId(),
+          pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
         }),
       });
       const data = await response.json().catch(() => null) as { success?: boolean; message?: string } | null;
 
       if (!response.ok || !data?.success) throw new Error(data?.message ?? "Email delivery failed");
+
+      trackTikTokClientEvent("SubmitForm", { content_type: "product", content_name: service || "Consultation Request" }, eventId);
 
       form.reset();
       setStatus("success");

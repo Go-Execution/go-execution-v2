@@ -368,7 +368,14 @@ export default async function CategoryHubPage({ params }: Props) {
               </Link>
             </div>
             <p style={{ color: "rgba(255, 255, 255, 0.5)", fontSize: "0.95rem" }}>
-              Or speak directly with our team at (469) 666-0225 • 13345 N Central Expy, Dallas, TX
+              Or speak directly with our team at{" "}
+              <a
+                href="tel:+14694998558"
+                style={{ color: "#c9a86a", textDecoration: "underline", textUnderlineOffset: "3px", fontWeight: 600 }}
+              >
+                +1 469-499-8558
+              </a>{" "}
+              • 13345 N Central Expy, Dallas, TX
             </p>
           </div>
         </section>

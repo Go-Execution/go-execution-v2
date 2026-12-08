@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createTikTokEventId, getTikTokClickId, trackTikTokClientEvent } from "@/lib/tiktok-client";
 
 const mainGoalsList = [
   "Generate Leads",
@@ -138,6 +139,7 @@ export function WebsiteQuestionnaireForm() {
     `.trim();
 
     try {
+      const eventId = createTikTokEventId();
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -147,11 +149,15 @@ export function WebsiteQuestionnaireForm() {
           phone,
           service: "Website Project Brief",
           message: formattedMessage,
+          eventId,
+          ttclid: getTikTokClickId(),
+          pageUrl: typeof window !== "undefined" ? window.location.href : undefined,
         }),
       });
 
       const data = await response.json();
       if (response.ok && data.success) {
+        trackTikTokClientEvent("SubmitForm", { content_type: "product", content_name: "Website Project Brief" }, eventId);
         setSubmitted(true);
       } else {
         setErrorMessage(data.message || "Something went wrong. Please try submitting again.");

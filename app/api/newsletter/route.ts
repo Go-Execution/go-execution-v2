@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { sendTikTokServerEvent } from "@/lib/tiktok-events";
 
 export const runtime = "nodejs";
 
@@ -17,6 +18,9 @@ export async function POST(request: Request) {
   }
 
   const email = readField(body.email, 254);
+  const trackingEventId = readField(body.eventId, 120) || undefined;
+  const trackingTtclid = readField(body.ttclid, 256) || undefined;
+  const trackingPageUrl = readField(body.pageUrl, 500) || undefined;
   if (!email || !emailPattern.test(email)) {
     return error("Please enter a valid email address.");
   }
@@ -59,6 +63,16 @@ export async function POST(request: Request) {
         text: text,
       });
 
+      await sendTikTokServerEvent({
+        request,
+        event: "Subscribe",
+        eventId: trackingEventId,
+        email,
+        ttclid: trackingTtclid,
+        pageUrl: trackingPageUrl,
+        contentName: "Newsletter Subscription",
+      });
+
       return NextResponse.json({ success: true, message: "Thank you for subscribing to our newsletter!" });
     } catch (err: unknown) {
       console.error("Newsletter SMTP delivery failure:", err);
@@ -86,6 +100,15 @@ export async function POST(request: Request) {
       });
 
       if (response.ok) {
+        await sendTikTokServerEvent({
+          request,
+          event: "Subscribe",
+          eventId: trackingEventId,
+          email,
+          ttclid: trackingTtclid,
+          pageUrl: trackingPageUrl,
+          contentName: "Newsletter Subscription",
+        });
         return NextResponse.json({ success: true, message: "Thank you for subscribing to our newsletter!" });
       }
     } catch (err) {
