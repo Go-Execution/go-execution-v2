@@ -40,8 +40,8 @@ export function HomeServices() {
                     src={service.image}
                     alt={`${service.title} by Go Execution`}
                     fill
-                    sizes="(max-width: 700px) 100vw, (max-width: 1080px) 50vw, 33vw"
-                    quality={85}
+                    sizes="(max-width: 700px) 94vw, (max-width: 1080px) 46vw, 400px"
+                    quality={80}
                   />
                   <span className={styles.shade} aria-hidden="true" />
 

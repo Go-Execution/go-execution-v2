@@ -26,8 +26,8 @@ export const site = {
     "https://www.linkedin.com/company/go-execution-llc"
   ],
   geo: {
-    latitude: 32.9288,
-    longitude: -96.7538,
+    latitude: 32.92882,
+    longitude: -96.75384,
   },
   openingHoursSpecification: [
     {

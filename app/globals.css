@@ -200,6 +200,7 @@ body:not(.home) .ge-header {
 .ge-brand img,
 .ge-brand .custom-logo {
 	width: 270px;
+	height: auto !important;
 	max-height: 64px;
 	object-fit: contain;
 	object-position: left center;
@@ -14062,7 +14063,7 @@ body.ge-menu-open {
 	width: 100% !important;
 	height: auto !important;
 	min-height: 0 !important;
-	aspect-ratio: 4 / 3 !important;
+	aspect-ratio: 3 / 2 !important;
 	overflow: hidden !important;
 	background: #0d1b2a !important;
 }
@@ -14073,7 +14074,7 @@ body.ge-menu-open {
 	display: block !important;
 	width: 100% !important;
 	height: 100% !important;
-	object-fit: contain !important;
+	object-fit: cover !important;
 	object-position: center !important;
 	transform: none !important;
 }

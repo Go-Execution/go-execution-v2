@@ -7,47 +7,56 @@ const cards = [
   {
     id: "branding-design",
     source: "/assets/images/stock/service-design-branding.jpg",
-    style: { top: "4%", left: "2%", width: "390px", height: "365px" },
+    alt: "Brand identity and graphic design systems by Go Execution",
+    style: { top: "4%", left: "2%", width: "360px", height: "240px" },
   },
   {
     id: "web-dev",
     source: "/assets/images/stock/service-web-development.jpg",
-    style: { top: "3%", left: "36%", width: "355px", height: "415px" },
+    alt: "Custom Next.js web development architecture by Go Execution",
+    style: { top: "3%", left: "36%", width: "375px", height: "250px" },
   },
   {
     id: "video-motion",
     source: "/assets/images/stock/service-video-animation.jpg",
-    style: { top: "5%", left: "69%", width: "375px", height: "350px" },
+    alt: "Video animation and motion graphics studio work by Go Execution",
+    style: { top: "5%", left: "69%", width: "360px", height: "240px" },
   },
   {
     id: "seo-analytics",
     source: "/assets/images/stock/service-seo.jpg",
-    style: { top: "36%", left: "18%", width: "365px", height: "395px" },
+    alt: "Technical SEO and search analytics optimization by Go Execution",
+    style: { top: "36%", left: "18%", width: "360px", height: "240px" },
   },
   {
     id: "tech-saas",
     source: "/assets/images/stock/industry-technology.jpg",
-    style: { top: "34%", left: "51%", width: "410px", height: "360px" },
+    alt: "B2B SaaS and technology platform growth by Go Execution",
+    style: { top: "34%", left: "51%", width: "390px", height: "260px" },
   },
   {
     id: "mobile-apps",
     source: "/assets/images/stock/service-mobile-app-development.jpg",
-    style: { top: "37%", right: "2%", width: "360px", height: "390px" },
+    alt: "Custom iOS and Android mobile app design by Go Execution",
+    style: { top: "37%", right: "2%", width: "360px", height: "240px" },
   },
   {
     id: "real-estate",
     source: "/assets/images/stock/industry-real-estate.jpg",
-    style: { top: "68%", left: "3%", width: "385px", height: "370px" },
+    alt: "Real estate digital marketing and IDX platforms by Go Execution",
+    style: { top: "68%", left: "3%", width: "375px", height: "250px" },
   },
   {
     id: "digital-mktg",
     source: "/assets/images/stock/service-digital-marketing.jpg",
-    style: { top: "66%", left: "37%", width: "350px", height: "420px" },
+    alt: "Performance paid advertising and conversion campaigns by Go Execution",
+    style: { top: "66%", left: "37%", width: "360px", height: "240px" },
   },
   {
     id: "retail-ecommerce",
     source: "/assets/images/stock/industry-retail.jpg",
-    style: { top: "69%", left: "70%", width: "400px", height: "355px" },
+    alt: "E-commerce and omnichannel retail growth by Go Execution",
+    style: { top: "69%", left: "70%", width: "390px", height: "260px" },
   },
 ] as const;
 
@@ -123,7 +132,7 @@ export function DesktopHeroBackground({ interactive = true }: { interactive?: bo
           className="ge-hero__image-card"
           style={card.style as React.CSSProperties}
         >
-          <Image src={card.source} alt="" fill priority sizes="(max-width: 1400px) 380px, 450px" />
+          <Image src={card.source} alt={card.alt} fill sizes="(max-width: 1400px) 300px, 360px" quality={75} />
         </div>
       ))}
     </div>

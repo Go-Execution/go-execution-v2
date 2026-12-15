@@ -195,10 +195,10 @@ export function Header() {
           <Image
             src="/assets/images/logo-dark.png"
             alt="Go Execution"
-            width={340}
-            height={79}
-            sizes="(max-width: 580px) 140px, (max-width: 1100px) 220px, 270px"
-            quality={60}
+            width={260}
+            height={60}
+            sizes="(max-width: 580px) 150px, 200px"
+            quality={75}
             preload
           />
         </Link>
@@ -640,9 +640,9 @@ export function Footer() {
               className="ge-footer__logo"
               src="/assets/images/logo-light.png"
               alt="Go Execution"
-              width={360}
-              height={84}
-              sizes="(max-width: 580px) 220px, 275px"
+              width={275}
+              height={64}
+              sizes="(max-width: 580px) 200px, 275px"
             />
             <p>We are a multidisciplinary digital agency built for businesses that expect more than attractive ideas—they expect progress.</p>
             <div className="ge-footer__socials" aria-label="Social Media Links">

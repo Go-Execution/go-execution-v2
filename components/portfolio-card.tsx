@@ -66,7 +66,12 @@ export function PortfolioCard({ item, index }: { item: PortfolioItem; index: num
             aria-label={`${item.title} muted preview`}
           />
         ) : hasMedia ? (
-          <Image src={item.image} alt={altText} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+          <Image
+            src={`/assets/images/portfolio-thumbs/${slug(item.title)}.webp`}
+            alt={altText}
+            fill
+            sizes="(max-width: 700px) 94vw, (max-width: 1100px) 46vw, 400px"
+          />
         ) : (
           <span className="ge-project__placeholder">Portfolio Preview</span>
         )}

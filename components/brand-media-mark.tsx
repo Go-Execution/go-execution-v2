@@ -5,10 +5,11 @@ export function BrandMediaMark({ className = "" }: { className?: string }) {
     <span className={`ge-media-brand-mark${className ? ` ${className}` : ""}`} aria-hidden="true">
       <Image
         src="/assets/images/logo-light.png"
-        alt=""
+        alt="Go Execution logo mark"
         width={180}
-        height={44}
+        height={42}
         sizes="(max-width: 768px) 112px, 154px"
+        style={{ height: "auto" }}
       />
     </span>
   );

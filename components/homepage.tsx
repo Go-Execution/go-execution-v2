@@ -238,7 +238,7 @@ export async function Homepage() {
             <h2>Real Businesses. Measurable Commercial Outcomes.</h2>
           </div>
           <p>
-            We don't build generic mockups to look good in agency awards. Every platform in our portfolio was engineered to solve a specific revenue bottleneck—cutting bounce rates, ranking in competitive US markets, and generating qualified leads.
+            We don&rsquo;t build generic mockups to look good in agency awards. Every platform in our portfolio was engineered to solve a specific revenue bottleneck—cutting bounce rates, ranking in competitive US markets, and generating qualified leads.
           </p>
         </div>
         <PortfolioGrid items={content.portfolio.filter((project) => project.category === "Website Design & Development")} initialLimit={6} includeAll={false} deferCatalogue showViewAll />
@@ -284,7 +284,7 @@ export async function Homepage() {
                     src={ind.image}
                     alt={`${ind.title} digital growth services`}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 768px) 94vw, (max-width: 1024px) 46vw, 400px"
                   />
                   <span className="ge-bento-industry-card__shade" aria-hidden="true" />
                 </div>
@@ -328,11 +328,11 @@ export async function Homepage() {
       </section>
 
       {/* --- WHY GO EXECUTION SECTION --- */}
-      <section className="ge-section ge-why ge-why--split"><div className="ge-why__watermark" aria-hidden="true"><Image src="/assets/images/ce-icon.png" alt="" width={1200} height={1200} sizes="100vw" /></div><div className="ge-container ge-why__grid">
+      <section className="ge-section ge-why ge-why--split"><div className="ge-why__watermark" aria-hidden="true"><Image src="/assets/images/ce-icon.png" alt="Go Execution brand emblem watermark" width={715} height={500} sizes="(max-width: 768px) 320px, 640px" style={{ height: "auto" }} /></div><div className="ge-container ge-why__grid">
         <div className="ge-why__lead ge-reveal" data-reveal="left">
           <p className="ge-eyebrow ge-eyebrow--light">The Go Execution Difference</p>
           <h2>Why High-Growth Companies Fire Other Agencies &amp; Hire Us</h2>
-          <p>You don't need another junior account manager forwarding emails or an offshore developer breaking your checkout page. We provide a dedicated senior squad that treats your digital infrastructure like an investment portfolio.</p>
+          <p>You don&rsquo;t need another junior account manager forwarding emails or an offshore developer breaking your checkout page. We provide a dedicated senior squad that treats your digital infrastructure like an investment portfolio.</p>
           <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", marginTop: "2rem" }}>
             <Link className="ge-why__cta-btn" href="/about/"><span>Discover Our Approach</span></Link>
             <Link className="ge-button ge-button--gold" href="/contact/"><span>Speak with an Expert</span></Link>
@@ -377,7 +377,7 @@ export async function Homepage() {
           {growthSteps.map((step, index) => (
             <article className={`ge-scroll-step ge-growth-card ge-growth-story${index === 0 ? " is-active" : ""}`} data-index={index} key={step.title} style={{ "--card-index": index } as React.CSSProperties}>
               <div className="ge-scroll-step__mobile-img-wrap ge-media-4x3">
-                <Image src={step.image} alt={step.alt} fill sizes="(max-width: 820px) 100vw, 50vw" quality={80} />
+                <Image src={step.image} alt={step.alt} fill sizes="(max-width: 820px) 94vw, 416px" quality={80} />
                 
               </div>
               <div className="ge-growth-story__content">

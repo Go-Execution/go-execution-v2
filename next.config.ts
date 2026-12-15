@@ -4,9 +4,14 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   compress: true,
+  experimental: {
+    inlineCss: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [60, 75, 80],
+    qualities: [60, 75, 80, 85],
+    minimumCacheTTL: 31536000,
+    imageSizes: [16, 32, 48, 64, 96, 128, 200, 256, 320, 384, 416],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
@@ -156,6 +161,58 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+      {
+        source: "/assets/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/uploads/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/:icon(icon\\.png|apple-icon\\.png|opengraph-image\\.png)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
       {
         source: "/_next/static/media/:path*",
         headers: [

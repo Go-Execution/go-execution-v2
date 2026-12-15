@@ -110,7 +110,7 @@ export function MobileHeroStory({
           <span className="ge-mobile-machine__piece ge-mobile-machine__e-a" />
           <span className="ge-mobile-machine__piece ge-mobile-machine__e-b" />
           <div className="ge-mobile-machine__glow" />
-          <div className="ge-mobile-machine__final"><Image src="/assets/images/ce-icon.png" alt="" width={512} height={512} sizes="320px" quality={60} /></div>
+          <div className="ge-mobile-machine__final"><Image src="/assets/images/ce-icon.png" alt="Go Execution strategy and execution emblem" width={320} height={224} sizes="320px" quality={60} style={{ height: "auto" }} /></div>
           <div className="ge-mobile-machine__label"><span>Strategy</span><i /><strong>Execution</strong></div>
         </div>
 
