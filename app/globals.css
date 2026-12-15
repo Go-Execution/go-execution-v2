@@ -1236,8 +1236,8 @@ body.ge-loaded .ge-hero-reveal:nth-child(4) {
 	top: 50%;
 	left: 50%;
 	transform: translate(-50%, -50%);
-	width: 100vw;
-	max-width: 1200px;
+	width: 100%;
+	max-width: 715px;
 	opacity: 0.04;
 	pointer-events: none;
 	z-index: 0;
@@ -8275,7 +8275,7 @@ body:not(.home) .ge-header,
 	            #0d1b2a;
 }
 .ge-why--split::before { position: absolute; inset: 0; content: ""; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 68px 68px; mask-image: linear-gradient(90deg, #000, transparent 80%); }
-.ge-why--split .ge-why__watermark { right: -5%; left: auto; opacity: .04; transform: rotate(-12deg); }
+.ge-why--split .ge-why__watermark { right: -5%; left: auto; opacity: .04; transform: translateY(-50%); }
 
 .ge-why--split .ge-why__grid {
 	position: relative;
