@@ -4,6 +4,7 @@ import Link from "next/link";
 import { allServiceCategories, allSubServices } from "@/lib/services";
 import { JsonLd, buildWebPage, buildBreadcrumbList, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 import { FaqAccordion } from "@/components/interactive-sections";
+import { servicesHubFaqs as servicesFaqs } from "@/lib/page-qna";
 
 export const metadata: Metadata = {
   title: { absolute: "Full-Service Digital Agency & Custom Web Engineering | Go Execution" },
@@ -17,39 +18,6 @@ export const metadata: Metadata = {
     url: "/services/",
   },
 };
-
-const servicesFaqs = [
-  {
-    question: "Can we engage Go Execution for an individual service, or do we have to hire the entire agency?",
-    answer:
-      "You can engage us for a single specialized objective or partner with us across our full digital capabilities. Many clients begin with a high-priority need—such as an urgent website redesign, a technical SEO migration, or Google Ads restructuring—and expand into a multi-practice partnership once they experience our execution speed and accountability.",
-  },
-  {
-    question: "Who owns the website code, design files, and ad accounts once the project is finished?",
-    answer:
-      "You retain 100% full ownership of all source code, Figma design files, brand assets, and advertising accounts. We deploy projects directly to your private GitHub repository and cloud hosting accounts (such as Vercel, AWS, or your enterprise server). We never hold your intellectual property hostage or lock you into proprietary CMS systems.",
-  },
-  {
-    question: "How does Go Execution prevent technical debt compared to traditional WordPress agencies?",
-    answer:
-      "Traditional agencies frequently rely on dozens of third-party plugins and pre-packaged visual themes that slow page speeds, introduce security vulnerabilities, and break during core updates. Go Execution builds with clean, componentized TypeScript and Next.js, or lightweight headless CMS configurations. This ensures fast load speeds, robust security, and seamless long-term maintainability.",
-  },
-  {
-    question: "How are projects managed, and who will be our day-to-day point of contact?",
-    answer:
-      "You work directly with a dedicated Senior Engineering or Marketing Pod. We do not pass your communications through junior account coordinators or middle-management layers. You have direct access to your lead engineer, search strategist, or media buyer via scheduled sprint reviews, private Slack channels, and real-time project management dashboards.",
-  },
-  {
-    question: "What is your typical timeline for a custom web development or digital marketing sprint?",
-    answer:
-      "Timelines vary based on scope complexity. A high-converting landing page or targeted PPC restructuring typically launches within 2 to 3 weeks. A comprehensive custom Next.js corporate website or full e-commerce migration generally runs on a 6 to 10-week sprint cycle, including discovery, interactive wireframing, custom frontend engineering, backend integrations, SEO pre-launch audits, and quality assurance.",
-  },
-  {
-    question: "How do you handle ongoing maintenance and support after launch?",
-    answer:
-      "Following deployment, we provide a 30-day warranty period covering all code and functionality. We also offer dedicated monthly SLA support packages covering proactive security monitoring, Core Web Vitals maintenance, server optimization, and continuous conversion rate experimentation.",
-  },
-];
 
 export default function ServicesPage() {
   const schema = {

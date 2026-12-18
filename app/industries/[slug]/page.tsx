@@ -6,7 +6,8 @@ import { industries } from "@/lib/industries";
 import { subServices } from "@/lib/services";
 import { blogPosts, formatBlogDate } from "@/lib/blog-posts";
 import { FaqAccordion } from "@/components/interactive-sections";
-import { JsonLd, buildWebPage, buildBreadcrumbList, buildFAQPage , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
+import { industryMetaOverrides, industryQna } from "@/lib/gsc-industries-qna";
+import { JsonLd, buildWebPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,12 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!ind) return {};
 
   const path = `/industries/${slug}/`;
+  const metaOverride = industryMetaOverrides[slug];
+  const seoTitle = metaOverride?.seoTitle ?? ind.seoTitle;
+  const description = metaOverride?.description ?? ind.description;
   return {
-    title: { absolute: ind.seoTitle },
-    description: ind.description,
+    title: { absolute: seoTitle },
+    description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: "Go Execution", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],  title: ind.seoTitle, description: ind.description, url: path },
-    twitter: { card: "summary_large_image", title: ind.seoTitle, description: ind.description },
+    openGraph: { type: "website", siteName: "Go Execution", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }], title: seoTitle, description, url: path },
+    twitter: { card: "summary_large_image", title: seoTitle, description },
   };
 }
 
@@ -40,12 +44,17 @@ export default async function IndustryDetailPage({ params }: Props) {
   }
 
   const path = `/industries/${slug}/`;
-  const schema: { "@context": string; "@graph": any[] } = {
+  const metaOverride = industryMetaOverrides[slug];
+  const seoTitle = metaOverride?.seoTitle ?? ind.seoTitle;
+  const qnaItems =
+    industryQna[slug] ??
+    (ind.faq ? ind.faq.map(([question, answer]) => ({ question, answer })) : []);
+  const schema: { "@context": string; "@graph": Record<string, unknown>[] } = {
     "@context": "https://schema.org",
     "@graph": [
-        buildOrganization(),
-        buildWebSite(),
-      buildWebPage({ path, title: ind.seoTitle }),
+      buildOrganization(),
+      buildWebSite(),
+      buildWebPage({ path, title: seoTitle }),
       buildBreadcrumbList([
         { name: "Home", url: "/" },
         { name: "Industries", url: "/industries/" },
@@ -54,9 +63,9 @@ export default async function IndustryDetailPage({ params }: Props) {
     ],
   };
 
-  if (ind.faq && ind.faq.length > 0) {
+  if (qnaItems.length > 0) {
     schema["@graph"].push(
-      buildFAQPage({ path: `/industries/${ind.slug}/` }, ind.faq.map(([q, a]) => ({ question: q, answer: a })))
+      buildFAQPage({ path: `/industries/${ind.slug}/` }, qnaItems)
     );
   }
 
@@ -191,7 +200,6 @@ export default async function IndustryDetailPage({ params }: Props) {
                       quality={80}
                     />
                     <div className="ge-industry-service-card__media-shade" />
-                    
                   </div>
                   <span className="ge-eyebrow ge-eyebrow--gold">Core Capability</span>
                   <h3>{srv.title}</h3>
@@ -267,14 +275,14 @@ export default async function IndustryDetailPage({ params }: Props) {
         })()}
 
         {/* --- INDUSTRY FAQS --- */}
-        {ind.faq && ind.faq.length > 0 && (
+        {qnaItems.length > 0 && (
           <section className="ge-section ge-faq">
             <div className="ge-container">
               <div className="ge-section-heading" style={{ marginBottom: 48 }}>
-                <p className="ge-eyebrow">Industry Insights</p>
-                <h2>Frequently Asked Questions</h2>
+                <p className="ge-eyebrow">Industry Q&amp;A</p>
+                <h2>Frequently Asked {ind.title} Questions</h2>
               </div>
-              <FaqAccordion items={ind.faq.map(([q, a]) => ({ question: q, answer: a }))} idPrefix={`ind-${slug}`} />
+              <FaqAccordion items={qnaItems} idPrefix={`ind-${slug}`} />
             </div>
           </section>
         )}

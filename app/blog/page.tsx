@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { blogPosts, formatBlogDate } from "@/lib/blog-posts";
+import { FaqAccordion } from "@/components/interactive-sections";
+import { blogHubFaqs } from "@/lib/page-qna";
 import { JsonLd, buildCollectionPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
@@ -53,7 +55,7 @@ export default function BlogPage() {
             <article className="ge-blog-featured">
               <Link href={`/${featured.slug}/`} className="ge-blog-featured__visual" aria-label={`Read ${featured.title}`}>
                 {featured.image ? (
-                  <Image src={featured.image} alt={featured.imageAlt ?? ""} fill sizes="(max-width: 900px) 100vw, 52vw" priority />
+                  <Image src={featured.image} alt={featured.imageAlt || featured.title} fill sizes="(max-width: 900px) 100vw, 52vw" priority />
                 ) : (
                   <>
                     <span>SEO</span>
@@ -74,7 +76,7 @@ export default function BlogPage() {
                 {posts.map((post, index) => (
                   <article className="ge-blog-card" key={post.slug}>
                     <Link className="ge-blog-card__image" href={`/${post.slug}/`}>
-                      {post.image ? <Image src={post.image} alt={post.imageAlt ?? ""} fill sizes="(max-width: 700px) 100vw, 50vw" /> : <span>{String(index + 2).padStart(2, "0")}</span>}
+                      {post.image ? <Image src={post.image} alt={post.imageAlt || post.title} fill sizes="(max-width: 700px) 100vw, 50vw" /> : <span>{String(index + 2).padStart(2, "0")}</span>}
                     </Link>
                     <p className="ge-eyebrow">{post.category}</p>
                     <h3><Link href={`/${post.slug}/`}>{post.title}</Link></h3>
@@ -87,6 +89,15 @@ export default function BlogPage() {
                 ))}
               </div>
             )}
+          </div>
+        </section>
+        <section className="ge-section ge-qna-editorial-section" aria-labelledby="blog-qna-title">
+          <div className="ge-container">
+            <div className="ge-section-heading" style={{ marginBottom: 40 }}>
+              <p className="ge-eyebrow">Editorial &amp; Strategy Q&amp;A</p>
+              <h2 id="blog-qna-title" style={{ color: "#0d1b2a" }}>Questions About Our SEO &amp; Engineering Playbooks</h2>
+            </div>
+            <FaqAccordion items={blogHubFaqs} idPrefix="blog-hub-faq" variant="editorial" />
           </div>
         </section>
       </main>

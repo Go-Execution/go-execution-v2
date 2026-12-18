@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getCategory, getSubService, allSubServices } from "@/lib/services";
 import { blogPosts, formatBlogDate } from "@/lib/blog-posts";
 import { FaqAccordion } from "@/components/interactive-sections";
+import { subServiceMetaOverrides, subServiceQna } from "@/lib/gsc-services-qna";
 import { JsonLd, buildService, buildWebPage, buildBreadcrumbList, buildFAQPage , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
@@ -24,12 +25,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!sub || sub.categorySlug !== catSlug) return {};
 
   const path = `/services/${catSlug}/${slug}/`;
+  const metaOverride = subServiceMetaOverrides[slug];
+  const seoTitle = metaOverride?.seoTitle ?? sub.seoTitle;
+  const description = metaOverride?.description ?? sub.description;
   return {
-    title: { absolute: sub.seoTitle },
-    description: sub.description,
+    title: { absolute: seoTitle },
+    description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: "Go Execution", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],  title: sub.seoTitle, description: sub.description, url: path },
-    twitter: { card: "summary_large_image", title: sub.seoTitle, description: sub.description },
+    openGraph: { type: "website", siteName: "Go Execution", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],  title: seoTitle, description, url: path },
+    twitter: { card: "summary_large_image", title: seoTitle, description },
   };
 }
 
@@ -43,7 +47,10 @@ export default async function SubServicePage({ params }: Props) {
   }
 
   const path = `/services/${catSlug}/${slug}/`;
-  const schema: { "@context": string; "@graph": any[] } = {
+  const qnaItems =
+    subServiceQna[slug] ??
+    (sub.faq ? sub.faq.map(([question, answer]) => ({ question, answer })) : []);
+  const schema: { "@context": string; "@graph": Record<string, unknown>[] } = {
     "@context": "https://schema.org",
     "@graph": [
         buildOrganization(),
@@ -59,9 +66,9 @@ export default async function SubServicePage({ params }: Props) {
     ],
   };
 
-  if (sub.faq && sub.faq.length > 0) {
+  if (qnaItems.length > 0) {
     schema["@graph"].push(
-      buildFAQPage({ path: `/services/${cat.slug}/${sub.slug}/` }, sub.faq.map(([q, a]) => ({ question: q, answer: a })))
+      buildFAQPage({ path: `/services/${cat.slug}/${sub.slug}/` }, qnaItems)
     );
   }
 
@@ -323,14 +330,14 @@ export default async function SubServicePage({ params }: Props) {
         })()}
 
         {/* --- SERVICE FAQS --- */}
-        {sub.faq && sub.faq.length > 0 && (
+        {qnaItems.length > 0 && (
           <section className="ge-section ge-faq">
             <div className="ge-container">
               <div className="ge-section-heading" style={{ marginBottom: 48 }}>
-                <p className="ge-eyebrow">Service FAQs</p>
-                <h2>Frequently Asked Questions</h2>
+                <p className="ge-eyebrow">Service Q&amp;A</p>
+                <h2>Frequently Asked {sub.title} Questions</h2>
               </div>
-              <FaqAccordion items={sub.faq.map(([q, a]) => ({ question: q, answer: a }))} idPrefix={`sub-${slug}`} />
+              <FaqAccordion items={qnaItems} idPrefix={`sub-${slug}`} />
             </div>
           </section>
         )}

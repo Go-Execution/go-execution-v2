@@ -305,7 +305,7 @@ export function buildAboutPage(opts: { path: string; title: string }) {
   };
 }
 
-export function buildFAQPage(opts: { path: string }, faqs: { question: string; answer: string }[]) {
+export function buildFAQPage(opts: { path: string }, faqs: readonly { question: string; answer: string }[]) {
   return {
     "@type": "FAQPage",
     "@id": `${site.url}${opts.path}#faq`,

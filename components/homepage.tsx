@@ -5,6 +5,8 @@ import { MobileHeroStory } from "@/components/mobile-hero-story";
 import { DesktopHeroBackground } from "@/components/desktop-hero-background";
 import { HomeServices } from "@/components/home-services";
 import { FaqAccordion, PortfolioGrid, PricingGrid } from "@/components/interactive-sections";
+import { homepageFaqs } from "@/lib/page-qna";
+export { homepageFaqs };
 
 import { createClient } from "@supabase/supabase-js";
 import { TestimonialShowcase, type Testimonial } from "@/components/testimonial-showcase";
@@ -122,33 +124,6 @@ const testimonials: readonly Testimonial[] = [
   { quote: "The website overhaul and technical SEO strategy pushed us to top Google rankings for all our core practice areas. Consultation inquiries doubled.", name: "Kwame Asante", role: "Managing Partner, Zenith Legal", metric: "94%", metricLabel: "more consultation requests" },
   { quote: "The brand identity and packaging system they crafted elevated our positioning instantly. We gained 12,000 engaged followers and secured national press coverage.", name: "Anika Bergström", role: "Brand Manager, Lumina Cosmetics", metric: "12K", metricLabel: "new followers in 90 days" },
   { quote: "The custom property management portal reduced operational overhead by 73%. We now scale our property portfolio without adding administrative friction.", name: "James Mitchell", role: "Owner, Horizon Real Estate", metric: "73%", metricLabel: "less administration time" },
-] as const;
-
-export const homepageFaqs = [
-  {
-    question: "How does Go Execution differ from a typical WordPress template agency?",
-    answer: "Most agencies buy a $50 WordPress theme, install 40 bloated plugins, and hand you a slow website that fails Google's Core Web Vitals. We hand-engineer custom platforms using Next.js and TypeScript. The result is sub-second load times, rock-solid security, superior organic search rankings, and significantly higher conversion rates."
-  },
-  {
-    question: "How fast can we launch our custom website or marketing campaign?",
-    answer: "A custom Next.js web application or corporate platform typically launches within 4 to 6 weeks, following our structured 5-step sprint framework. Targeted paid search and social campaigns can be architected, tracked, and deployed in under 7 business days."
-  },
-  {
-    question: "Do you lock our business into long-term retainer contracts?",
-    answer: "No. We believe in earning your business through measurable monthly ROI, not 12-month handcuffs. Our retainer agreements are flexible, transparent, and driven by agreed commercial KPIs."
-  },
-  {
-    question: "Will our new website actually pass Google Core Web Vitals?",
-    answer: "Yes, guaranteed. We test every build against Google's real-world field metrics—guaranteeing sub-2.0s Largest Contentful Paint (LCP), sub-150ms Interaction to Next Paint (INP), and zero Cumulative Layout Shift (CLS)."
-  },
-  {
-    question: "Do we own the source code, ad accounts, and design assets?",
-    answer: "100% yes. You receive complete administrative ownership of your GitHub repositories, Vercel deployments, Figma design libraries, Google Ads accounts, and analytics properties. We never hold your assets hostage."
-  },
-  {
-    question: "Can you migrate our existing website without losing our current SEO rankings?",
-    answer: "Yes. We execute a comprehensive zero-loss migration protocol: cataloging every indexed URL, mapping precise 301 redirects, preserving page intent and metadata, and monitoring Search Console crawl logs during deployment."
-  }
 ] as const;
 
 const homeHeroContent = {

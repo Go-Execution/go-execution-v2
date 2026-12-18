@@ -14522,3 +14522,112 @@ table {
 		display: none !important;
 	}
 }
+
+/* Semantic Q&A Heading Reset, Editorial Always-Open Q&A Cards, & Contextual Links */
+.ge-accordion__heading {
+	margin: 0 !important;
+	font-size: inherit !important;
+	font-weight: inherit !important;
+	line-height: inherit !important;
+}
+
+.ge-qna-inline-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 14px;
+	color: var(--ge-gold, #c9a86a) !important;
+	font-size: 13.5px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-decoration: none;
+	border-bottom: 1px solid rgba(201, 168, 106, 0.45);
+	padding-bottom: 2px;
+	transition: color 0.2s ease, border-color 0.2s ease, gap 0.2s ease;
+}
+
+.ge-qna-inline-link:hover,
+.ge-qna-inline-link:focus-visible {
+	color: #ffffff !important;
+	border-color: #ffffff;
+	gap: 11px;
+}
+
+.ge-qna-inline-link--light {
+	color: var(--ge-navy, #0d1b2a) !important;
+	border-bottom-color: var(--ge-gold, #c9a86a);
+}
+
+.ge-qna-inline-link--light:hover,
+.ge-qna-inline-link--light:focus-visible {
+	color: var(--ge-gold, #c9a86a) !important;
+	border-bottom-color: var(--ge-navy, #0d1b2a);
+}
+
+.ge-qna-editorial-section {
+	background: var(--ge-light, #f2f4f7);
+	border-top: 1px solid rgba(13, 27, 42, 0.1);
+}
+
+.ge-qna-editorial {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	width: 100%;
+}
+
+.ge-qna-editorial--single {
+	grid-template-columns: 1fr;
+}
+
+.ge-qna-editorial__card {
+	background: var(--ge-white, #ffffff);
+	border: 1px solid rgba(13, 27, 42, 0.1);
+	border-radius: 18px;
+	padding: clamp(22px, 2.5vw, 30px);
+	box-shadow: 0 10px 28px rgba(13, 27, 42, 0.04);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.ge-qna-editorial__question {
+	margin: 0 0 12px !important;
+	color: var(--ge-navy, #0d1b2a) !important;
+	font-size: clamp(17px, 1.45vw, 19.5px) !important;
+	font-weight: 600 !important;
+	line-height: 1.38 !important;
+	letter-spacing: -0.015em;
+}
+
+.ge-qna-editorial__answer {
+	margin: 0 !important;
+	color: var(--ge-slate, #6b7280) !important;
+	font-size: 15px !important;
+	line-height: 1.72 !important;
+}
+
+.ge-blog-qna {
+	margin-top: 56px;
+	padding-top: 44px;
+	border-top: 1px solid rgba(13, 27, 42, 0.12);
+}
+
+.ge-blog-qna__header {
+	margin-bottom: 28px;
+}
+
+.ge-blog-qna__header h2 {
+	margin: 8px 0 0;
+	color: var(--ge-navy, #0d1b2a);
+	font-size: clamp(24px, 2.6vw, 32px);
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	line-height: 1.2;
+}
+
+@media (max-width: 820px) {
+	.ge-qna-editorial {
+		grid-template-columns: 1fr;
+	}
+}

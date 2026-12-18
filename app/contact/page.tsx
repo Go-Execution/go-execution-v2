@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { site } from "@/lib/seo/site";
 import { ContactForm } from "@/components/contact-form";
 import { ContactFormAutofocus } from "@/components/contact-form-autofocus";
+import { FaqAccordion } from "@/components/interactive-sections";
 import { PageHero } from "@/components/page-hero";
+import { contactFaqs } from "@/lib/page-qna";
 import { JsonLd, buildContactPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 import content from "@/lib/wp-content.json";
 
@@ -40,6 +42,15 @@ export default function Contact() {
         <div className="ge-contact-page__details ge-reveal"><p className="ge-eyebrow">Start a conversation</p><h2>Start a Conversation</h2><div className="ge-contact-cards"><article><span>Email</span><strong><a href={`mailto:${site.email}`}>{site.displayEmail}</a></strong></article><article><span>Phone</span><strong><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></strong></article><article><span>Address</span><strong><a href="https://www.google.com/maps/search/?api=1&query=13345+N+Central+Expy,+Suite+203,+Dallas,+Texas+75243" target="_blank" rel="noreferrer">13345 N Central Expy, Suite#203<br />Dallas, Texas 75243</a></strong></article></div></div>
         <ContactForm services={services} />
       </div><div className="ge-container ge-contact-map ge-reveal"><div className="ge-contact-map__heading"><div><p className="ge-eyebrow">Visit the studio</p><h2>Find Go Execution in Dallas</h2></div><a className="ge-text-link" href="https://www.google.com/maps/search/?api=1&query=13345+N+Central+Expy,+Suite+203,+Dallas,+Texas+75243" target="_blank" rel="noreferrer">Open in Google Maps</a></div><div className="ge-contact-map__frame"><iframe title="Go Execution Dallas office location" src="https://www.google.com/maps?q=13345%20N%20Central%20Expy%2C%20Ste%20203%2C%20Dallas%2C%20TX%2075243&z=15&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><a className="ge-contact-map__overlay ge-interactive" href="https://www.google.com/maps/search/?api=1&query=13345+N+Central+Expy,+Suite+203,+Dallas,+Texas+75243" target="_blank" rel="noreferrer" aria-label="Open Go Execution in Google Maps"><span className="ge-contact-map__badge">Open in Google Maps</span></a></div></div></section>
+      <section className="ge-section ge-qna-editorial-section" aria-labelledby="contact-qna-title">
+        <div className="ge-container">
+          <div className="ge-section-heading" style={{ marginBottom: 40 }}>
+            <p className="ge-eyebrow">Consultation &amp; Onboarding Q&amp;A</p>
+            <h2 id="contact-qna-title" style={{ color: "#0d1b2a" }}>Before You Book Your Strategy Call</h2>
+          </div>
+          <FaqAccordion items={contactFaqs} idPrefix="contact-faq" variant="editorial" />
+        </div>
+      </section>
       </main>
     </>
   );

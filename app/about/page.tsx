@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FaqAccordion } from "@/components/interactive-sections";
+import { aboutFaqs } from "@/lib/page-qna";
 import { JsonLd, buildAboutPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
@@ -42,13 +43,6 @@ const principles = [
     desc: "We continuously optimize campaigns and web platforms using real user data, Core Web Vitals audits, and conversion performance.",
     icon: "📊",
   },
-];
-
-const aboutFaqs = [
-  { question: "What sets Go Execution apart from generic web agencies?", answer: "We do not use slow, bloated pre-made templates. We engineer custom high-performance web platforms (Next.js, React, custom WordPress) integrated with technical SEO graphs and high-ROAS marketing funnels under one roof." },
-  { question: "Do you only work with enterprise clients?", answer: "No. We partner with ambitious small and medium-sized businesses ready to scale. Our strategies adapt to your budget while maintaining enterprise-level execution." },
-  { question: "Where is your team located?", answer: "We are headquartered in Dallas, Texas. Our entire team operates globally, ensuring seamless communication, cultural alignment, and legal compliance for our global clients." },
-  { question: "Who will manage my project?", answer: "You will be assigned a dedicated Account Strategist for your project. They will act as your single point of contact, coordinating our internal engineering, design, and marketing teams." }
 ];
 
 export default function About() {

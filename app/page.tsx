@@ -4,18 +4,18 @@ import { JsonLd, buildOrganization, buildWebSite, buildWebPage, buildFAQPage } f
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Go Execution | Global Digital Marketing Agency",
+    absolute: "Go Execution | Custom Web Development, Next.js & SEO Agency",
   },
   description:
-    "Go Execution is a digital marketing agency for web development, SEO, paid advertising, branding, and measurable business growth.",
+    "Dallas-based digital growth agency specializing in custom Next.js web development, enterprise technical SEO, paid ads, branding, and 2D/3D video.",
   alternates: {
     canonical: "/",
   },
   openGraph: { type: "website", siteName: "Go Execution", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
     url: "/",
-    title: "Go Execution | Global Digital Marketing Agency",
+    title: "Go Execution | Custom Web Development, Next.js & SEO Agency",
     description:
-      "Go Execution is a digital marketing agency for web development, SEO, paid advertising, branding, and measurable business growth.",
+      "Dallas-based digital growth agency specializing in custom Next.js web development, enterprise technical SEO, paid ads, branding, and 2D/3D video.",
   },
   twitter: {
     card: "summary_large_image",
@@ -30,7 +30,7 @@ export default function Home() {
       buildWebSite(),
       buildWebPage({
         path: "/",
-        title: "Go Execution | Global Digital Marketing Agency",
+        title: "Go Execution | Custom Web Development, Next.js & SEO Agency",
       }),
       buildFAQPage({ path: "/" }, [...homepageFaqs]),
     ],

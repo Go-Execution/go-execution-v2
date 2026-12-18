@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategory, getSubServicesForCategory, serviceCategories } from "@/lib/services";
+import { serviceCategoryMetaOverrides, serviceCategoryQna } from "@/lib/gsc-services-qna";
 import { blogPosts, formatBlogDate } from "@/lib/blog-posts";
 import { FaqAccordion } from "@/components/interactive-sections";
 import { JsonLd, buildService, buildWebPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
@@ -21,12 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) return {};
 
   const path = `/services/${cat.slug}/`;
+  const metaOverride = serviceCategoryMetaOverrides[cat.slug];
+  const seoTitle = metaOverride?.seoTitle ?? cat.seoTitle;
+  const description = metaOverride?.description ?? cat.description;
   return {
-    title: { absolute: cat.seoTitle },
-    description: cat.description,
+    title: { absolute: seoTitle },
+    description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: "Go Execution", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],  title: cat.seoTitle, description: cat.description, url: path },
-    twitter: { card: "summary_large_image", title: cat.seoTitle, description: cat.description },
+    openGraph: { type: "website", siteName: "Go Execution", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }], title: seoTitle, description, url: path },
+    twitter: { card: "summary_large_image", title: seoTitle, description },
   };
 }
 
@@ -338,19 +342,23 @@ export default async function CategoryHubPage({ params }: Props) {
         })()}
 
         {/* --- FAQ SECTION --- */}
-        {cat.faqs && cat.faqs.length > 0 && (
-          <section className="ge-section ge-faq" style={{ borderTop: "1px solid rgba(255, 255, 255, 0.08)" }}>
-            <div className="ge-container">
-              <div className="ge-section-heading ge-reveal" style={{ marginBottom: 48 }}>
-                <p className="ge-eyebrow">Clear Answers</p>
-                <h2>Frequently Asked {cat.title} Questions</h2>
+        {(() => {
+          const categoryFaqsList = serviceCategoryQna[cat.slug] ?? cat.faqs ?? [];
+          if (categoryFaqsList.length === 0) return null;
+          return (
+            <section className="ge-section ge-faq" style={{ borderTop: "1px solid rgba(255, 255, 255, 0.08)" }}>
+              <div className="ge-container">
+                <div className="ge-section-heading ge-reveal" style={{ marginBottom: 48 }}>
+                  <p className="ge-eyebrow">Clear Answers</p>
+                  <h2>Frequently Asked {cat.title} Questions</h2>
+                </div>
+                <div className="ge-reveal">
+                  <FaqAccordion items={categoryFaqsList} idPrefix={`${cat.slug}-faq`} />
+                </div>
               </div>
-              <div className="ge-reveal">
-                <FaqAccordion items={cat.faqs} idPrefix={`${cat.slug}-faq`} />
-              </div>
-            </div>
-          </section>
-        )}
+            </section>
+          );
+        })()}
 
         {/* --- HIGH-INTENT CLOSING CTA --- */}
         <section className="ge-section ge-dark-section" style={{ borderTop: "1px solid rgba(255, 255, 255, 0.08)", textAlign: "center" }}>

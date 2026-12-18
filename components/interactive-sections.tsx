@@ -282,22 +282,51 @@ export function PricingGrid({ groups }: { groups: Record<string, Package[]> }) {
   );
 }
 
+export type QnaItem = {
+  question: string;
+  answer: string;
+  link?: { label: string; href: string };
+};
+
 export function FaqAccordion({
   items,
-  hoverToOpen = true,
+  hoverToOpen = false,
   idPrefix,
   className = "",
+  defaultOpenIndex = 0,
+  variant = "accordion",
 }: {
-  items: readonly { question: string; answer: string }[];
+  items: readonly QnaItem[];
   hoverToOpen?: boolean;
   idPrefix: string;
   className?: string;
+  defaultOpenIndex?: number | null;
+  variant?: "accordion" | "editorial";
 }) {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(defaultOpenIndex);
+
+  if (variant === "editorial") {
+    return (
+      <div className={`ge-qna-editorial ${className}`.trim()}>
+        {items.map(({ question, answer, link }, index) => (
+          <article className="ge-qna-editorial__card" id={`${idPrefix}-${index + 1}`} key={question}>
+            <h3 className="ge-qna-editorial__question">{question}</h3>
+            <p className="ge-qna-editorial__answer">{answer}</p>
+            {link ? (
+              <Link className="ge-qna-inline-link ge-qna-inline-link--light" href={link.href}>
+                <span>{link.label}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ) : null}
+          </article>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div className={`ge-accordion ${className}`.trim()}>
-      {items.map(({ question, answer }, index) => {
+      {items.map(({ question, answer, link }, index) => {
         const isOpen = open === index;
         const panelId = `${idPrefix}-${index + 1}`;
         return (
@@ -308,18 +337,26 @@ export function FaqAccordion({
             onMouseLeave={hoverToOpen ? () => setOpen(null) : undefined}
             key={question}
           >
-            <button
-              type="button"
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-              onClick={() => setOpen((current) => (current === index ? null : index))}
-            >
-              <span>{question}</span>
-              <b aria-hidden="true">+</b>
-            </button>
-            <div id={panelId} className="ge-accordion__panel" role="region">
+            <h3 className="ge-accordion__heading">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpen((current) => (current === index ? null : index))}
+              >
+                <span>{question}</span>
+                <b aria-hidden="true">+</b>
+              </button>
+            </h3>
+            <div id={panelId} className="ge-accordion__panel" role="region" aria-label={question}>
               <div className="ge-accordion__panel-inner">
                 <p>{answer}</p>
+                {link ? (
+                  <Link className="ge-qna-inline-link" href={link.href}>
+                    <span>{link.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                ) : null}
               </div>
             </div>
           </div>

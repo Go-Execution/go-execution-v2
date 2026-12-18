@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { industryList } from "@/lib/industries";
 import { IndustryInteractiveHub } from "@/components/industry-interactive-hub";
+import { FaqAccordion } from "@/components/interactive-sections";
+import { industriesHubFaqs } from "@/lib/page-qna";
 import { JsonLd, buildWebPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
@@ -179,6 +181,17 @@ export default function IndustriesIndexPage() {
                 <p>Direct tracking linking ad campaign dollars to actual phone calls, forms, and closed sales.</p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* --- SECTOR Q&A SECTION --- */}
+        <section className="ge-section ge-faq" style={{ borderTop: "1px solid rgba(255, 255, 255, 0.08)" }} aria-labelledby="industries-qna-title">
+          <div className="ge-container">
+            <div className="ge-section-heading" style={{ marginBottom: 44 }}>
+              <p className="ge-eyebrow">Vertical Strategy Q&amp;A</p>
+              <h2 id="industries-qna-title">Industry-Specific Growth Questions</h2>
+            </div>
+            <FaqAccordion items={industriesHubFaqs} idPrefix="industries-hub-faq" />
           </div>
         </section>
       </main>

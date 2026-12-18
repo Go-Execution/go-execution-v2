@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts, formatBlogDate, getBlogPost } from "@/lib/blog-posts";
-import { JsonLd, buildArticle, buildWebPage, buildBreadcrumbList, buildFAQPage , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
+import { FaqAccordion } from "@/components/interactive-sections";
+import { blogMetaOverrides, blogPostQna } from "@/lib/gsc-blog-qna";
+import { JsonLd, buildArticle, buildWebPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,23 +21,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
 
   const path = `/${post.slug}/`;
+  const metaOverride = blogMetaOverrides[post.slug];
+  const seoTitle = metaOverride?.seoTitle ?? post.seoTitle;
+  const description = metaOverride?.excerpt ?? post.excerpt;
+
   return {
-    title: { absolute: post.seoTitle },
-    description: post.excerpt,
+    title: { absolute: seoTitle },
+    description,
     alternates: { canonical: path },
-    openGraph: { siteName: "Go Execution", 
-      title: post.seoTitle,
-      description: post.excerpt,
+    openGraph: {
+      siteName: "Go Execution",
+      title: seoTitle,
+      description,
       url: path,
       type: "article",
       publishedTime: post.date,
       modifiedTime: post.dateModified,
-      images: post.image ? [{ url: post.image, width: 1200, height: 630, alt: post.imageAlt ?? post.title }] : undefined,
+      images: post.image ? [{ url: post.image, width: 1200, height: 630, alt: post.imageAlt || post.title }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
-      title: post.seoTitle,
-      description: post.excerpt,
+      title: seoTitle,
+      description,
       images: post.image ? [post.image] : undefined,
     },
   };
@@ -49,8 +56,22 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
-  const wordCount = post.contentHtml
-    .replace(/<[^>]+>/g, " ")
+  const metaOverride = blogMetaOverrides[post.slug];
+  const description = metaOverride?.excerpt ?? post.excerpt;
+  const qnaItems =
+    blogPostQna[post.slug] ??
+    (post.faq ? post.faq.map(([question, answer]) => ({ question, answer })) : []);
+
+  const sanitizedContentHtml =
+    qnaItems.length > 0
+      ? post.contentHtml.replace(
+          /<h2[^>]*>\s*Frequently Asked Questions[\s\S]*?(?=<h2\b|$)/i,
+          ""
+        )
+      : post.contentHtml;
+
+  const qnaText = qnaItems.map((item) => `${item.question} ${item.answer}`).join(" ");
+  const wordCount = `${sanitizedContentHtml.replace(/<[^>]+>/g, " ")} ${qnaText}`
     .trim()
     .split(/\s+/)
     .filter(Boolean).length;
@@ -60,12 +81,12 @@ export default async function BlogPostPage({ params }: Props) {
   const schema: { "@context": string; "@graph": Record<string, unknown>[] } = {
     "@context": "https://schema.org",
     "@graph": [
-        buildOrganization(),
-        buildWebSite(),
+      buildOrganization(),
+      buildWebSite(),
       buildArticle({
         path,
         headline: post.title,
-        description: post.excerpt,
+        description,
         datePublished: post.date,
         dateModified: post.dateModified,
         image: post.image,
@@ -84,9 +105,9 @@ export default async function BlogPostPage({ params }: Props) {
     ],
   };
 
-  if (post.faq && post.faq.length > 0) {
+  if (qnaItems.length > 0) {
     schema["@graph"].push(
-      buildFAQPage({ path: `/${post.slug}/` }, post.faq.map(([q, a]) => ({ question: q, answer: a })))
+      buildFAQPage({ path: `/${post.slug}/` }, qnaItems)
     );
   }
 
@@ -140,7 +161,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="ge-container ge-blog-post__hero-image">
               <Image
                 src={post.image}
-                alt={post.imageAlt ?? post.title}
+                alt={post.imageAlt || post.title}
                 width={1200}
                 height={630}
                 priority
@@ -152,8 +173,23 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="ge-container ge-container--narrow">
             <div
               className="ge-blog-post__content ge-prose"
-              dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+              dangerouslySetInnerHTML={{ __html: sanitizedContentHtml }}
             />
+
+            {qnaItems.length > 0 && (
+              <section className="ge-blog-qna" aria-labelledby="blog-post-qna-title">
+                <div className="ge-blog-qna__header">
+                  <p className="ge-eyebrow">Quick Answers &amp; Q&amp;A</p>
+                  <h2 id="blog-post-qna-title">Frequently Asked Questions</h2>
+                </div>
+                <FaqAccordion
+                  items={qnaItems}
+                  idPrefix={`blog-${post.slug}-faq`}
+                  variant="editorial"
+                  className="ge-qna-editorial--single"
+                />
+              </section>
+            )}
           </div>
         </article>
 
@@ -190,4 +226,3 @@ export default async function BlogPostPage({ params }: Props) {
     </>
   );
 }
-
