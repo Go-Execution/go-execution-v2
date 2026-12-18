@@ -3,7 +3,7 @@ import content from "@/lib/wp-content.json";
 import { FaqAccordion, PricingGrid } from "@/components/interactive-sections";
 import { PageHero } from "@/components/page-hero";
 import { pricingFaqs } from "@/lib/page-qna";
-import { JsonLd, buildWebPage, buildBreadcrumbList, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
+import { JsonLd, buildWebPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
   title: { absolute: "Web Design, Next.js & Enterprise SEO Pricing | Go Execution" },
@@ -32,6 +32,7 @@ export default function Pricing() {
         { name: "Home", url: "/" },
         { name: "Pricing", url: "/pricing/" },
       ]),
+      buildFAQPage({ path: "/pricing/" }, pricingFaqs),
     ],
   };
 

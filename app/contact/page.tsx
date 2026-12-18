@@ -5,7 +5,7 @@ import { ContactFormAutofocus } from "@/components/contact-form-autofocus";
 import { FaqAccordion } from "@/components/interactive-sections";
 import { PageHero } from "@/components/page-hero";
 import { contactFaqs } from "@/lib/page-qna";
-import { JsonLd, buildContactPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
+import { JsonLd, buildContactPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 import content from "@/lib/wp-content.json";
 
 export const metadata: Metadata = {
@@ -25,6 +25,7 @@ export default function Contact() {
         buildOrganization(),
         buildWebSite(),
       buildContactPage({ path: "/contact/", title: "Contact Go Execution | Start Your Digital Growth Project" }),
+      buildFAQPage({ path: "/contact/" }, contactFaqs),
       buildBreadcrumbList([
         { name: "Home", url: "/" },
         { name: "Contact", url: "/contact/" },

@@ -6,7 +6,7 @@ import { getCategory, getSubServicesForCategory, serviceCategories } from "@/lib
 import { serviceCategoryMetaOverrides, serviceCategoryQna } from "@/lib/gsc-services-qna";
 import { blogPosts, formatBlogDate } from "@/lib/blog-posts";
 import { FaqAccordion } from "@/components/interactive-sections";
-import { JsonLd, buildService, buildWebPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
+import { JsonLd, buildService, buildWebPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -44,8 +44,9 @@ export default async function CategoryHubPage({ params }: Props) {
 
   const path = `/services/${cat.slug}/`;
   const subServicesList = getSubServicesForCategory(cat.slug);
+  const categoryQnaItems = serviceCategoryQna[cat.slug] ?? [];
 
-  const schema = {
+  const schema: { "@context": string; "@graph": Record<string, unknown>[] } = {
     "@context": "https://schema.org",
     "@graph": [
         buildOrganization(),
@@ -59,6 +60,10 @@ export default async function CategoryHubPage({ params }: Props) {
       ]),
     ],
   };
+
+  if (categoryQnaItems.length > 0) {
+    schema["@graph"].push(buildFAQPage({ path }, categoryQnaItems));
+  }
 
   return (
     <>

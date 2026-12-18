@@ -8139,7 +8139,6 @@ input, textarea, select {
 .ge-work,
 .ge-why,
 .ge-testimonial-showcase,
-.ge-faq,
 .ge-pricing,
 .ge-cta {
 	content-visibility: auto;
@@ -14534,6 +14533,7 @@ table {
 .ge-qna-inline-link {
 	display: inline-flex;
 	align-items: center;
+	align-self: flex-start;
 	gap: 8px;
 	margin-top: 14px;
 	color: var(--ge-gold, #c9a86a) !important;

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { blogPosts, formatBlogDate } from "@/lib/blog-posts";
 import { FaqAccordion } from "@/components/interactive-sections";
 import { blogHubFaqs } from "@/lib/page-qna";
-import { JsonLd, buildCollectionPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
+import { JsonLd, buildCollectionPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
   title: { absolute: "SEO & Digital Marketing Insights Blog | Go Execution" },
@@ -23,6 +23,7 @@ export default function BlogPage() {
         buildOrganization(),
         buildWebSite(),
       buildCollectionPage({ path: "/blog/", title: "SEO & Digital Marketing Insights Blog | Go Execution" }),
+      buildFAQPage({ path: "/blog/" }, blogHubFaqs),
       buildBreadcrumbList([
         { name: "Home", url: "/" },
         { name: "Blog", url: "/blog/" },

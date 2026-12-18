@@ -4,10 +4,10 @@ import { industryList } from "@/lib/industries";
 import { IndustryInteractiveHub } from "@/components/industry-interactive-hub";
 import { FaqAccordion } from "@/components/interactive-sections";
 import { industriesHubFaqs } from "@/lib/page-qna";
-import { JsonLd, buildWebPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
+import { JsonLd, buildWebPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
-  title: "Industries We Scale | Go Execution",
+  title: { absolute: "Industries We Scale | Go Execution" },
   description:
     "Explore tailored digital marketing, custom web development, and SEO growth solutions engineered for key industries across the United States.",
   alternates: { canonical: "/industries/" },
@@ -26,6 +26,7 @@ export default function IndustriesIndexPage() {
         buildOrganization(),
         buildWebSite(),
       buildWebPage({ path: "/industries/", title: "Industries We Scale | Go Execution" }),
+      buildFAQPage({ path: "/industries/" }, industriesHubFaqs),
       buildBreadcrumbList([
         { name: "Home", url: "/" },
         { name: "Industries", url: "/industries/" },

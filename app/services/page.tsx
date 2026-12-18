@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { allServiceCategories, allSubServices } from "@/lib/services";
-import { JsonLd, buildWebPage, buildBreadcrumbList, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
+import { JsonLd, buildWebPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 import { FaqAccordion } from "@/components/interactive-sections";
 import { servicesHubFaqs as servicesFaqs } from "@/lib/page-qna";
 
@@ -33,6 +33,7 @@ export default function ServicesPage() {
         { name: "Home", url: "/" },
         { name: "Services", url: "/services/" },
       ]),
+      buildFAQPage({ path: "/services/" }, servicesFaqs),
     ],
   };
 

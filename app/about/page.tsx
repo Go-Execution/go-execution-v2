@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaqAccordion } from "@/components/interactive-sections";
 import { aboutFaqs } from "@/lib/page-qna";
-import { JsonLd, buildAboutPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
+import { JsonLd, buildAboutPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = {
   title: { absolute: "About Our Digital Growth Agency | Go Execution" },
@@ -52,6 +52,7 @@ export default function About() {
         buildOrganization(),
         buildWebSite(),
       buildAboutPage({ path: "/about/", title: "About Go Execution | Digital Growth Agency Team" }),
+      buildFAQPage({ path: "/about/" }, aboutFaqs),
       buildBreadcrumbList([
         { name: "Home", url: "/" },
         { name: "About", url: "/about/" },

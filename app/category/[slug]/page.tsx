@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { blogPosts, formatBlogDate } from "@/lib/blog-posts";
 import { FaqAccordion } from "@/components/interactive-sections";
 import { categoryFaqs } from "@/lib/page-qna";
-import { JsonLd, buildCollectionPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
+import { JsonLd, buildCollectionPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -53,6 +53,7 @@ export default async function CategoryPage({ params }: Props) {
         buildOrganization(),
         buildWebSite(),
       buildCollectionPage({ path, title }),
+      ...(categoryFaqs[category.slug]?.length ? [buildFAQPage({ path }, categoryFaqs[category.slug])] : []),
       buildBreadcrumbList([
         { name: "Home", url: "/" },
         { name: "Blog", url: "/blog/" },
