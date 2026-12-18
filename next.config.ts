@@ -94,8 +94,8 @@ const nextConfig: NextConfig = {
       { source: "/service/logo-design", destination: "/services/design-branding/logo-design/", permanent: true },
       { source: "/service/seo/", destination: "/services/seo/", permanent: true },
       { source: "/service/seo", destination: "/services/seo/", permanent: true },
-      { source: "/service/website-design-development/", destination: "/services/website-design-development/", permanent: true },
-      { source: "/service/website-design-development", destination: "/services/website-design-development/", permanent: true },
+      { source: "/service/website-design-development/", destination: "/services/web-development/", permanent: true },
+      { source: "/service/website-design-development", destination: "/services/web-development/", permanent: true },
       { source: "/service/:slug/", destination: "/services/:slug/", permanent: true },
       { source: "/service/:slug", destination: "/services/:slug/", permanent: true },
 
@@ -121,6 +121,8 @@ const nextConfig: NextConfig = {
       // Root blog slugs -> /:slug/
       { source: "/why-your-business-website-is-not-ranking/", destination: "/why-is-my-website-not-ranking-on-google/", permanent: true },
       { source: "/why-your-business-website-is-not-ranking", destination: "/why-is-my-website-not-ranking-on-google/", permanent: true },
+      { source: "/top-nextjs-agency-ecommerce/", destination: "/top-nextjs-development-agencies-ecommerce/", permanent: true },
+      { source: "/top-nextjs-agency-ecommerce", destination: "/top-nextjs-development-agencies-ecommerce/", permanent: true },
             
       // Redirect all old /blog/ slugs to root (except the blog index itself)
       { source: "/blog/:slug/", destination: "/:slug/", permanent: true },

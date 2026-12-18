@@ -293,4 +293,29 @@ export const blogMetaOverrides: Record<string, { seoTitle: string; excerpt: stri
     excerpt:
       "What founders and marketers on Reddit actually recommend when choosing a B2B SaaS or technical SEO agency—pricing benchmarks, red flags, and key criteria.",
   },
+  "top-web-development-agencies-reddit-consensus": {
+    seoTitle: "Top Web Development Agencies on Reddit (2026 Consensus)",
+    excerpt:
+      "What founders and senior engineers on Reddit recommend when hiring a custom web dev agency in 2026—pricing tiers, red flags, and vetting criteria.",
+  },
+  "b2b-saas-seo-strategy": {
+    seoTitle: "B2B SaaS SEO Strategy & Pipeline Playbook (2026 Guide)",
+    excerpt:
+      "Turn organic search into qualified B2B SaaS pipeline. Learn product-led SEO, competitor comparison hubs, technical Next.js architecture, and ROI attribution.",
+  },
+  "why-reddit-hates-headless-shopify": {
+    seoTitle: "Why Reddit Hates Headless Shopify (2026 Alternatives)",
+    excerpt:
+      "Learn why Reddit developers warn against overbuilt headless Shopify builds—hidden maintenance costs, SEO traps, and when custom Next.js actually pays off.",
+  },
+  "iphone-duo-and-2026-tech-trends-digital-strategy": {
+    seoTitle: "iPhone Duo & 2026 Tech Trends: Mobile UX & SEO Strategy",
+    excerpt:
+      "How dual-screen smartphones, iPhone Duo form factors, and 2026 hardware shifts impact responsive web design, Core Web Vitals, and mobile conversion strategy.",
+  },
+  "how-long-does-seo-take-for-new-website": {
+    seoTitle: "How Long Does SEO Take for a New Website? (2026 Timeline)",
+    excerpt:
+      "Realistic month-by-month SEO timeline for a new website in 2026: indexing, technical setup, content velocity, and when Page-1 rankings actually compound.",
+  },
 };

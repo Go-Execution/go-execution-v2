@@ -10,7 +10,7 @@ import { createTikTokEventId, getTikTokClickId, trackTikTokClientEvent } from "@
 
 const dropdowns = {
   portfolio: [
-    ["View All Projects", "/portfolio/?category=all-projects"],
+    ["View All Projects", "/portfolio/"],
     ["Website Design & Development", "/portfolio/?category=website-design-development"],
     ["Graphic Designing", "/portfolio/?category=graphic-designing"],
     ["Digital Marketing", "/portfolio/?category=digital-marketing"],
@@ -581,7 +581,11 @@ export function Footer() {
               <li><Link href="/services/web-development/wordpress-development/">WordPress Platforms</Link></li>
               <li><Link href="/services/seo/">Search Engine Optimization</Link></li>
               <li><Link href="/services/seo/technical-seo/">Technical SEO Graph</Link></li>
+              <li><Link href="/services/seo/ecommerce-seo/">E-Commerce SEO</Link></li>
+              <li><Link href="/services/web-development/website-performance/">Core Web Vitals &amp; Speed</Link></li>
               <li><Link href="/services/digital-marketing/">Digital Marketing</Link></li>
+              <li><Link href="/services/digital-marketing/social-media-marketing/">Social Media Marketing</Link></li>
+              <li><Link href="/services/digital-marketing/content-marketing/">Content Marketing</Link></li>
               <li><Link href="/services/design-branding/">Design &amp; Branding</Link></li>
               <li><Link href="/services/video/">Video Animation</Link></li>
               <li><Link href="/services/mobile-app-development/">Mobile App Dev</Link></li>
@@ -607,7 +611,7 @@ export function Footer() {
           <div>
             <h4 className="ge-footer__col-title">Portfolio &amp; Work</h4>
             <ul className="ge-footer__col-links">
-              <li><Link href="/portfolio/?category=all-projects">View All Projects</Link></li>
+              <li><Link href="/portfolio/">View All Projects</Link></li>
               <li><Link href="/portfolio/?category=website-design-development">Web Engineering</Link></li>
               <li><Link href="/portfolio/?category=graphic-designing">Graphic &amp; UI Design</Link></li>
               <li><Link href="/portfolio/?category=digital-marketing">Digital Ad Campaigns</Link></li>

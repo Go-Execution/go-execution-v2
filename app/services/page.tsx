@@ -7,13 +7,16 @@ import { FaqAccordion } from "@/components/interactive-sections";
 import { servicesHubFaqs as servicesFaqs } from "@/lib/page-qna";
 
 export const metadata: Metadata = {
-  title: { absolute: "Full-Service Digital Agency & Custom Web Engineering | Go Execution" },
+  title: { absolute: "Custom Web Development, Next.js & SEO Services | Go Execution" },
   description:
-    "Go Execution unites custom web development, technical SEO, performance marketing, and branding into a single accountable growth engine for US businesses.",
+    "Full-stack Next.js web development, enterprise technical SEO, paid ads, branding, and 2D/3D video under one Dallas team. Explore services & transparent pricing.",
   alternates: { canonical: "/services/" },
   openGraph: {
     type: "website",
     siteName: "Go Execution",
+    title: "Custom Web Development, Next.js & SEO Services | Go Execution",
+    description:
+      "Full-stack Next.js web development, enterprise technical SEO, paid ads, branding, and 2D/3D video under one Dallas team. Explore services & transparent pricing.",
     images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
     url: "/services/",
   },
@@ -27,7 +30,7 @@ export default function ServicesPage() {
       buildWebSite(),
       buildWebPage({
         path: "/services/",
-        title: "Full-Service Digital Agency & Custom Web Engineering | Go Execution",
+        title: "Custom Web Development, Next.js & SEO Services | Go Execution",
       }),
       buildBreadcrumbList([
         { name: "Home", url: "/" },

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { blogPosts, formatBlogDate, getBlogPost } from "@/lib/blog-posts";
 import { FaqAccordion } from "@/components/interactive-sections";
 import { blogMetaOverrides, blogPostQna } from "@/lib/gsc-blog-qna";
+import { getPillarServicesForBlog, getRelatedPostsForBlog } from "@/lib/internal-links";
 import { JsonLd, buildArticle, buildWebPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -111,7 +112,8 @@ export default async function BlogPostPage({ params }: Props) {
     );
   }
 
-  const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const pillarServices = getPillarServicesForBlog(post.slug, post.categorySlug);
+  const related = getRelatedPostsForBlog(post.slug, post.categorySlug, blogPosts, 3);
 
   return (
     <>
@@ -192,6 +194,31 @@ export default async function BlogPostPage({ params }: Props) {
             )}
           </div>
         </article>
+
+        {pillarServices.length > 0 && (
+          <section className="ge-section ge-blog-pillar-strip" aria-labelledby="blog-pillar-services-title">
+            <div className="ge-container ge-container--narrow">
+              <div className="ge-blog-pillar-strip__header">
+                <p className="ge-eyebrow">Related Go Execution Capabilities</p>
+                <h2 id="blog-pillar-services-title">Turn Strategy Into Shipped Execution</h2>
+              </div>
+              <div className="ge-blog-pillar-strip__grid">
+                {pillarServices.map((srv) => (
+                  <article key={srv.href} className="ge-blog-pillar-strip__card">
+                    <span className="ge-eyebrow ge-eyebrow--gold">{srv.eyebrow}</span>
+                    <h3>
+                      <Link href={srv.href}>{srv.title}</Link>
+                    </h3>
+                    <p>{srv.summary}</p>
+                    <Link className="ge-qna-inline-link ge-qna-inline-link--light" href={srv.href}>
+                      {srv.ctaLabel} <span aria-hidden="true">→</span>
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {related.length > 0 && (
           <section className="ge-section ge-related-posts">

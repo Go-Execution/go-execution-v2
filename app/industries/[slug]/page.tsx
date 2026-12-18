@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { industries } from "@/lib/industries";
 import { subServices } from "@/lib/services";
 import { blogPosts, formatBlogDate } from "@/lib/blog-posts";
+import { getRelatedPostsForIndustry } from "@/lib/internal-links";
 import { FaqAccordion } from "@/components/interactive-sections";
 import { industryMetaOverrides, industryQna } from "@/lib/gsc-industries-qna";
 import { JsonLd, buildWebPage, buildBreadcrumbList, buildFAQPage, buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
@@ -238,7 +239,7 @@ export default async function IndustryDetailPage({ params }: Props) {
 
         {/* --- RELATED INSIGHTS & ARTICLES (INTERNAL LINKING) --- */}
         {(() => {
-          const relatedBlogs = blogPosts.slice(0, 3);
+          const relatedBlogs = getRelatedPostsForIndustry(slug, blogPosts, 3);
           if (relatedBlogs.length === 0) return null;
           return (
             <section className="ge-section ge-related-posts ge-bg-light">
