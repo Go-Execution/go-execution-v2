@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { JsonLd, buildWebPage, buildBreadcrumbList , buildOrganization, buildWebSite } from "@/lib/seo/jsonld";
 
@@ -39,7 +38,7 @@ export default function PrivacyPolicy() {
             <div className="ge-legal__content prose prose-slate max-w-4xl mx-auto" style={{ maxWidth: 800, margin: "0 auto" }}>
               <p><strong>Last Updated:</strong> August 20, 2026</p>
               
-              <p>Go Execution ("we", "us", or "our") respects your privacy and is committed to protecting your personal data. This Privacy Policy outlines the types of information we collect when you visit our website (goexecution.com), engage with our digital marketing services, or interact with us, and how we process and safeguard that information.</p>
+              <p>Go Execution (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) respects your privacy and is committed to protecting your personal data. This Privacy Policy outlines the types of information we collect when you visit our website (goexecution.com), engage with our digital marketing services, or interact with us, and how we process and safeguard that information.</p>
 
               <h2>1. Information We Collect</h2>
               <p>We may collect, use, store, and transfer different kinds of personal data about you, which we have grouped together as follows:</p>
@@ -60,12 +59,12 @@ export default function PrivacyPolicy() {
 
               <h2>3. Payment Processing & Billing (Stripe)</h2>
               <p>When you purchase services from Go Execution, we collect billing and shipping details to process your transaction securely. However, <strong>we do not store your raw credit card numbers or sensitive financial data on our servers.</strong></p>
-              <p>All payment data is securely transferred to and processed by Stripe, Inc., our third-party payment processor. The processing of those payments is governed strictly by Stripe's Privacy Policy and terms of service. For more information on how Stripe handles your payment data, please review the <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe Privacy Policy</a>.</p>
+              <p>All payment data is securely transferred to and processed by Stripe, Inc., our third-party payment processor. The processing of those payments is governed strictly by Stripe&apos;s Privacy Policy and terms of service. For more information on how Stripe handles your payment data, please review the <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Stripe Privacy Policy</a>.</p>
 
               <h2>4. Third-Party Advertising and Analytics (Google)</h2>
               <p>We use third-party vendors, including Google, to serve ads based on your prior visits to our website or other websites. These vendors use cookies and web beacons to collect data in the ad serving process.</p>
               <p>Specifically, Google’s use of advertising cookies (such as the DoubleClick cookie) enables it and its partners to serve ads to our users based on their visit to our site and/or other sites on the Internet.</p>
-              <p>You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://youradchoices.com/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</p>
+              <p>You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor&apos;s use of cookies for personalized advertising by visiting <a href="https://youradchoices.com/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</p>
 
               <h2>5. Your Privacy Rights (GDPR & CCPA)</h2>
               <p>Depending on your location, you may have specific rights regarding your personal data under the General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA), or other applicable privacy laws. These rights include:</p>
@@ -80,17 +79,17 @@ export default function PrivacyPolicy() {
 
               
               <h2>SMS Communications &amp; Consent</h2>
-              <p>By submitting your phone number through any of our contact forms, questionnaires, or newsletter signups, you agree to receive SMS reminders/updates from GO EXECUTION LLC. Message &amp; data rates may apply. Reply STOP to unsubscribe.</p>
+              <p>GO EXECUTION LLC collects SMS consent verbally during phone calls. We do not sell or share customers&apos; phone numbers or SMS opt-in consent with third parties or affiliates for marketing or lead generation.</p>
 
               <h2>6. Data Security</h2>
               <p>We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used, or accessed in an unauthorized way, altered, or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors, and other third parties who have a business need to know. They will only process your personal data on our instructions and they are subject to a duty of confidentiality.</p>
 
               <h2>7. Changes to This Privacy Policy</h2>
-              <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date at the top of this document. You are advised to review this Privacy Policy periodically for any changes.</p>
+              <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;Last Updated&quot; date at the top of this document. You are advised to review this Privacy Policy periodically for any changes.</p>
 
               <h2>8. Contact Us</h2>
               <p>If you have any questions about this Privacy Policy or our privacy practices, please contact us at:</p>
-              <p><strong>Email:</strong> <a href="mailto:justin@goexecution.com">info@goexecution.com</a></p>
+              <p><strong>Email:</strong> <a href="mailto:info@goexecution.com">info@goexecution.com</a></p>
             </div>
           </div>
         </section>

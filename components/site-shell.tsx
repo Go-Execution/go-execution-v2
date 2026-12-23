@@ -689,7 +689,12 @@ export function Footer() {
               <input id="footer-email" name="email" type="email" autoComplete="email" placeholder="Email Address" required aria-describedby={newsletterStatus === "idle" ? undefined : "footer-newsletter-status"} />
               <button type="submit">Sign Up</button>
               </form>
-              <p style={{ fontSize: "0.65rem", color: "var(--color-navy-light)", marginTop: "0.75rem", lineHeight: "1.3", maxWidth: "400px" }}>By submitting, you agree to receive SMS reminders/updates from GO EXECUTION LLC. Message &amp; data rates may apply. Reply STOP to unsubscribe.</p>
+              <p style={{ fontSize: "0.65rem", color: "rgba(255, 255, 255, 0.72)", marginTop: "0.75rem", lineHeight: "1.4", maxWidth: "400px" }}>
+                By submitting this form, you agree to our{" "}
+                <Link href="/privacy-policy/" style={{ textDecoration: "underline", color: "#c9a86a" }}>Privacy Policy</Link>{" "}
+                and{" "}
+                <Link href="/terms-of-service/" style={{ textDecoration: "underline", color: "#c9a86a" }}>Terms of Service</Link>.
+              </p>
             <p id="footer-newsletter-status" className={`ge-footer__newsletter-status${newsletterStatus === "idle" ? "" : " is-visible"}`} aria-live="polite">
               {newsletterStatus === "invalid" && "Please enter a valid email address."}
               {newsletterStatus === "ready" && "Sending..."}

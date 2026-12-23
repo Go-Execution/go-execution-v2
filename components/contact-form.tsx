@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import Link from "next/link";
 import { createTikTokEventId, getTikTokClickId, trackTikTokClientEvent } from "@/lib/tiktok-client";
 
 export function ContactForm({ services }: { services: string[] }) {
@@ -68,7 +69,12 @@ export function ContactForm({ services }: { services: string[] }) {
       </div>
       <label>Message<textarea name="message" rows={5} required /></label>
       
-      <p className="ge-form__consent" style={{ fontSize: "0.75rem", color: "var(--color-navy-light)", marginTop: "0.5rem", marginBottom: "1rem", lineHeight: "1.4" }}>By submitting, you agree to receive SMS reminders/updates from GO EXECUTION LLC. Message &amp; data rates may apply. Reply STOP to unsubscribe.</p>
+      <p className="ge-form__consent" style={{ fontSize: "0.75rem", color: "var(--color-navy-light)", marginTop: "0.5rem", marginBottom: "1rem", lineHeight: "1.4" }}>
+        By submitting this form, you agree to our{" "}
+        <Link href="/privacy-policy/" style={{ textDecoration: "underline", color: "inherit" }}>Privacy Policy</Link>{" "}
+        and{" "}
+        <Link href="/terms-of-service/" style={{ textDecoration: "underline", color: "inherit" }}>Terms of Service</Link>.
+      </p>
       <button className="ge-button ge-button--navy" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Request Consultation"}</button>
       {status !== "idle" && (
         <p className={`ge-form__status${status === "error" ? " is-error" : ""}${status === "success" ? " is-success" : ""}`} role="status" aria-live="polite">

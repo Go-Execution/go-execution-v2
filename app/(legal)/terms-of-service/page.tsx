@@ -39,7 +39,7 @@ export default function TermsOfService() {
             <div className="ge-legal__content prose prose-slate max-w-4xl mx-auto" style={{ maxWidth: 800, margin: "0 auto" }}>
               <p><strong>Last Updated:</strong> August 20, 2026</p>
               
-              <p>Welcome to Go Execution. These Terms of Service ("Terms") govern your use of the goexecution.com website and any digital marketing, development, and consulting services (collectively, the "Services") provided by Go Execution ("we", "us", or "our").</p>
+              <p>Welcome to Go Execution. These Terms of Service (&quot;Terms&quot;) govern your use of the goexecution.com website and any digital marketing, development, and consulting services (collectively, the &quot;Services&quot;) provided by Go Execution (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;).</p>
 
               <h2>1. Acceptance of Terms</h2>
               <p>By accessing our website or using our Services, you agree to be bound by these Terms and our Privacy Policy. If you do not agree to these Terms, you may not use our website or Services. We reserve the right to modify these Terms at any time, and such modifications shall be effective immediately upon posting on this page.</p>
@@ -52,7 +52,7 @@ export default function TermsOfService() {
               <ul>
                 <li><strong>Payment Processing:</strong> All payments are processed securely through our third-party payment provider, <strong>Stripe, Inc.</strong>. The processing of payments is subject to the terms, conditions, and privacy policies of Stripe in addition to our own Terms. We do not store your full credit card information.</li>
                 <li><strong>Subscriptions:</strong> If you enroll in a recurring service or subscription, your payment method will be charged automatically at the start of each billing cycle until you cancel.</li>
-                <li><strong>Cancellation Policy:</strong> Clients may request to cancel a project before work commences. Once work has commenced or any deliverables have been approved, cancellations are subject to applicable charges for the work already completed, and our refund policy will apply based on the project's current stage.</li>
+                <li><strong>Cancellation Policy:</strong> Clients may request to cancel a project before work commences. Once work has commenced or any deliverables have been approved, cancellations are subject to applicable charges for the work already completed, and our refund policy will apply based on the project&apos;s current stage.</li>
                 <li><strong>Refund Policy:</strong> Due to the nature of digital marketing and development services, refunds are conditional and evaluated on a case-by-case basis based on project milestones. Specific refund terms will be outlined in your individual service agreement or contract.</li>
               </ul>
 
@@ -68,10 +68,14 @@ export default function TermsOfService() {
 
               <h2>7. Contact Us</h2>
               <p>If you have any questions about these Terms, please contact us at:</p>
-              <p><strong>Email:</strong> <a href="mailto:justin@goexecution.com">info@goexecution.com</a></p>
+              <p><strong>Email:</strong> <a href="mailto:info@goexecution.com">info@goexecution.com</a></p>
             
               <h2>SMS Communications &amp; Consent</h2>
-              <p>By submitting your phone number through any of our contact forms, questionnaires, or newsletter signups, you agree to receive SMS reminders/updates from GO EXECUTION LLC. Message &amp; data rates may apply. Reply STOP to unsubscribe.</p>
+              <p>
+                Customers who verbally consent may receive project updates, appointment reminders, and customer support messages from GO EXECUTION LLC. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe or HELP for assistance. For support, contact{" "}
+                <a href="mailto:info@goexecution.com">info@goexecution.com</a>. See our Privacy Policy at{" "}
+                <Link href="/privacy-policy/">https://goexecution.com/privacy-policy/</Link>.
+              </p>
 
             </div>
           </div>
