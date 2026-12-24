@@ -265,6 +265,157 @@ export const blogPostQnaPartB: Record<string, readonly QnaItem[]> = {
         "Yes. We build decoupled BigCommerce and Shopify storefronts on Next.js paired with DatoCMS, Sanity, or Contentful so merchandisers launch campaigns in minutes while edge-cached speeds stay under 1 second.",
     },
   ],
+  "google-ai-mode-seo-playbook-2027": [
+    {
+      question: "How does Google AI Mode select which websites to cite in 2027?",
+      answer:
+        "Google AI Mode breaks prompts into parallel query fan-outs and retrieves clear, verifiable passages from server-rendered pages backed by structured HTML tables, clean author credentials, and corroborating third-party brand consensus.",
+      link: { label: "Explore enterprise SEO services", href: "/services/seo/" },
+    },
+    {
+      question: "Can we track Google AI Mode impressions and clicks in Search Console?",
+      answer:
+        "Yes. Google Search Console includes generative AI search reporting so teams can monitor impressions, citations, and click-through trends across AI Overviews and AI Mode alongside classic organic listings.",
+    },
+    {
+      question: "Should websites block AI crawlers in robots.txt without hurting Google AI Mode?",
+      answer:
+        "Yes. Because major platforms separate model-training bots from live search fetchers, you can disallow training-only agents like Google-Extended while keeping Googlebot, OAI-SearchBot, and PerplexityBot open for live citations.",
+      link: { label: "Review technical SEO audits", href: "/services/seo/technical-seo/" },
+    },
+    {
+      question: "Why do HTML tables and TL;DR boxes improve AI citation rates?",
+      answer:
+        "Retrieval systems chunk HTML documents into standalone blocks. Plain-HTML summary boxes and structured semantic tables give models clean, unambiguous facts to quote without guessing through winding narrative paragraphs.",
+    },
+    {
+      question: "How should B2B teams measure ROI when zero-click searches increase?",
+      answer:
+        "Pair Search Console AI visibility and branded search lift with self-reported lead attribution and server-side CRM tracking. AI-educated visitors click less often on basic queries but convert at higher rates on commercial pages.",
+      link: { label: "See transparent SEO packages", href: "/pricing/" },
+    },
+  ],
+  "nextjs-16-use-cache-ppr-enterprise-seo": [
+    {
+      question: 'How does the Next.js 16 "use cache" directive help enterprise SEO?',
+      answer:
+        'Explicit "use cache" directives paired with cacheTag and updateTag eliminate unpredictable stale-cache bugs. Pricing, product specs, and schema update within seconds of CMS edits while preserving sub-150ms edge TTFB.',
+      link: { label: "Explore Next.js development", href: "/services/web-development/nextjs-development/" },
+    },
+    {
+      question: "Does Partial Prerendering (PPR) hide dynamic content from Googlebot?",
+      answer:
+        "No. Cache Components deliver your primary H1, canonical metadata, JSON-LD graph, and core body copy inside the instant static shell while streaming user-specific widgets like live cart counts inside Suspense boundaries.",
+    },
+    {
+      question: "What is proxy.ts in Next.js 16 and how does it differ from middleware.ts?",
+      answer:
+        "Next.js 16 replaces ambiguous middleware files with proxy.ts to establish an explicit network request boundary for clean header policies, locale routing, and edge security before requests hit server components.",
+      link: { label: "Inspect technical SEO engineering", href: "/services/seo/technical-seo/" },
+    },
+    {
+      question: "Why do shared UI barrel files hurt Next.js Core Web Vitals and INP?",
+      answer:
+        'Marking a shared index.ts barrel file with "use client" pulls unused icons, charts, and utility libraries into the browser bundle. Isolating client boundaries to interactive leaf components dramatically cuts JS weight and INP latency.',
+      link: { label: "Check website performance services", href: "/services/web-development/website-performance/" },
+    },
+    {
+      question: "Can enterprise teams self-host Next.js 16 outside Vercel without losing caching?",
+      answer:
+        "Yes. The stabilized Build Adapters API and tools like OpenNext allow enterprises to deploy Next.js 16 across AWS, Cloudflare, or self-hosted Node clusters while retaining ISR, proxy.ts, and Cache Components.",
+    },
+  ],
+  "ecommerce-seo-catalog-architecture-2027": [
+    {
+      question: "How should e-commerce stores handle faceted navigation for SEO in 2027?",
+      answer:
+        "Create clean static URLs only for high-demand single-attribute combinations like color or material, while keeping multi-filter stacks non-indexed and rendering sort controls as buttons instead of crawlable links.",
+      link: { label: "Explore e-commerce SEO services", href: "/services/seo/ecommerce-seo/" },
+    },
+    {
+      question: "How do online stores avoid duplicate manufacturer description penalties?",
+      answer:
+        "Differentiate top-selling products and core collections with structured fit specs, material weights, verified customer review takeaways, and concise bottom-of-grid buying guides that vendor feeds never provide.",
+      link: { label: "See fashion & apparel SEO solutions", href: "/industries/fashion/" },
+    },
+    {
+      question: "Which Product schema fields matter most for AI shopping agents in 2027?",
+      answer:
+        "Beyond name and price, include ProductGroup with hasVariant, real-time Offer availability, hasMerchantReturnPolicy, shippingDetails, and verified AggregateRating values matching visible on-page HTML exactly.",
+    },
+    {
+      question: "What should we do with out-of-stock or discontinued product URLs?",
+      answer:
+        "Keep temporarily sold-out SKUs at HTTP 200 with OutOfStock schema and in-stock alternatives. Redirect permanently discontinued items with successors via 301/308, and return 410 Gone for dead zero-link SKUs.",
+    },
+    {
+      question: "Does headless Shopify automatically beat standard Liquid themes for SEO?",
+      answer:
+        "Not automatically. Optimized Liquid themes work well for lean budgets, while server-rendered Next.js storefronts pay off on large 10,000+ SKU catalogs, custom configurators, or multi-region stores requiring sub-second speed.",
+      link: { label: "Compare e-commerce development options", href: "/services/web-development/ecommerce-development/" },
+    },
+  ],
+  "meta-ads-andromeda-creative-targeting-capi-2027": [
+    {
+      question: "What changed under Meta's Andromeda ad retrieval system for 2027?",
+      answer:
+        "Andromeda evaluates semantic creative features—hooks, visuals, spoken script, and landing-page match—to find buyers automatically. Distinct creative concepts now drive targeting accuracy far more than narrow manual interest stacks.",
+      link: { label: "Explore paid advertising management", href: "/services/digital-marketing/paid-advertising/" },
+    },
+    {
+      question: "Why is browser-only Meta Pixel tracking no longer enough for Advantage+?",
+      answer:
+        "Ad blockers and mobile privacy restrictions drop 20% to 35% of browser pixel events. Pairing the browser pixel with server-side Conversions API (CAPI) and shared event_id deduplication restores high match quality.",
+    },
+    {
+      question: "How do B2B companies stop Meta Advantage+ from optimizing for junk leads?",
+      answer:
+        "Connect CRM pipeline stages back to Meta via Offline Conversions API so bidding optimizes for QualifiedLead, booked consultations, and closed-won deals instead of raw unverified form fills.",
+      link: { label: "Review conversion optimization services", href: "/services/digital-marketing/conversion-optimisation/" },
+    },
+    {
+      question: "How many distinct ad concepts should an account test each month?",
+      answer:
+        "Most growth accounts perform best with 4 to 6 structurally distinct creative angles per month—combining direct-to-camera problem teardowns, comparison graphics, screen-recorded proof, and objection carousels—rather than minor color swaps.",
+    },
+    {
+      question: "How much does landing page speed affect Meta Ads CPA?",
+      answer:
+        "Slow landing pages lose 30% to 45% of paid clicks before the hero even paints. Sub-second message-matched landing pages lift conversion rates immediately and send stronger engagement signals back to Meta.",
+      link: { label: "See custom landing page builds", href: "/services/web-development/landing-page-development/" },
+    },
+  ],
+  "social-search-optimization-b2b-short-form-video-2027": [
+    {
+      question: "What is Social Search Optimization (SSO) for B2B companies?",
+      answer:
+        "Social Search Optimization aligns spoken video keywords, on-screen headline text, captions, and transcripts with exact buyer search queries across TikTok, YouTube Shorts, Instagram Reels, and LinkedIn.",
+      link: { label: "Explore social media marketing packages", href: "/services/digital-marketing/social-media-marketing/" },
+    },
+    {
+      question: "Do TikTok, Reels, and Shorts videos actually influence Google SEO and AI Overviews?",
+      answer:
+        "Yes. Google indexes short-form social videos directly in search results and weighs cross-platform brand mentions and audience sentiment when generating Google AI Mode and AI Overview recommendations.",
+    },
+    {
+      question: "Why do raw expert videos outperform polished corporate commercials on TikTok and LinkedIn?",
+      answer:
+        "Buyers scroll past scripted studio ads within two seconds. Direct-to-camera breakdowns from real engineers, strategists, or founders answering one narrow operational problem build immediate credibility and earn saves and DMs.",
+      link: { label: "See video animation & motion support", href: "/services/video/video-animation/" },
+    },
+    {
+      question: "How many short-form videos per month does a B2B brand need to see traction?",
+      answer:
+        "Consistent weekly velocity—typically 8 to 20 short-form videos per month organized into 2 or 3 recurring series—gives platform algorithms enough topic signals to build steady discovery and inbound pipeline.",
+      link: { label: "View monthly SMM pricing tiers", href: "/pricing/" },
+    },
+    {
+      question: "Can one blog guide be repurposed across all four short-form social platforms?",
+      answer:
+        "Yes. One deep technical article easily fuels 3 vertical video teardowns, 4 comparison carousels, and an executive LinkedIn thread—building compounding search visibility across Google and social engines simultaneously.",
+      link: { label: "Explore content marketing programs", href: "/services/digital-marketing/content-marketing/" },
+    },
+  ],
 };
 
 export const blogMetaOverrides: Record<string, { seoTitle: string; excerpt: string }> = {

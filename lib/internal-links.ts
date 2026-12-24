@@ -9,6 +9,121 @@ export type PillarServiceLink = {
 };
 
 const blogPillarOverrides: Record<string, PillarServiceLink[]> = {
+  "google-ai-mode-seo-playbook-2027": [
+    {
+      eyebrow: "AI Search & Enterprise SEO",
+      title: "Enterprise SEO Services",
+      summary: "Structured authority clusters, Search Console AI tracking, and revenue-backed organic campaigns built for 2027 search.",
+      href: "/services/seo/",
+      ctaLabel: "Explore enterprise SEO",
+    },
+    {
+      eyebrow: "Crawler & Schema Architecture",
+      title: "Technical SEO Engineering",
+      summary: "SSR HTML parity, connected Schema.org graphs, crawler governance, and sub-second Core Web Vitals.",
+      href: "/services/seo/technical-seo/",
+      ctaLabel: "Review technical SEO",
+    },
+    {
+      eyebrow: "Citation-Ready Content",
+      title: "SEO Content Marketing",
+      summary: "Original data guides, comparison matrices, and answer-first editorial hubs engineered for AI citations.",
+      href: "/services/digital-marketing/content-marketing/",
+      ctaLabel: "See content programs",
+    },
+  ],
+  "nextjs-16-use-cache-ppr-enterprise-seo": [
+    {
+      eyebrow: "Next.js 16 Engineering",
+      title: "Next.js Development",
+      summary: "App Router, explicit use cache directives, Cache Components (PPR), and proxy.ts edge architecture shipped by senior engineers.",
+      href: "/services/web-development/nextjs-development/",
+      ctaLabel: "Explore Next.js development",
+    },
+    {
+      eyebrow: "Sub-Second Core Web Vitals",
+      title: "Website Performance Optimization",
+      summary: "Client-bundle pruning, React Compiler tuning, and mobile LCP/INP remediation for enterprise React platforms.",
+      href: "/services/web-development/website-performance/",
+      ctaLabel: "Audit speed services",
+    },
+    {
+      eyebrow: "Crawl & Rendering Health",
+      title: "Technical SEO Audits",
+      summary: "View-source SSR validation, zero-hop redirect hygiene, canonical parity, and automated XML sitemap systems.",
+      href: "/services/seo/technical-seo/",
+      ctaLabel: "Inspect technical SEO",
+    },
+  ],
+  "ecommerce-seo-catalog-architecture-2027": [
+    {
+      eyebrow: "Catalog Organic Scale",
+      title: "E-Commerce SEO Services",
+      summary: "Faceted navigation indexation control, ProductGroup schema, and commercial collection SEO for high-SKU catalogs.",
+      href: "/services/seo/ecommerce-seo/",
+      ctaLabel: "Explore e-commerce SEO",
+    },
+    {
+      eyebrow: "High-Speed Storefronts",
+      title: "E-Commerce Development",
+      summary: "Fast Shopify Plus, BigCommerce, and decoupled Next.js storefronts built around checkout conversion and clean URLs.",
+      href: "/services/web-development/ecommerce-development/",
+      ctaLabel: "View storefront builds",
+    },
+    {
+      eyebrow: "Mobile Conversion Speed",
+      title: "Website Performance Engineering",
+      summary: "Eliminate third-party app bloat and sluggish mobile INP scores across product and collection pages.",
+      href: "/services/web-development/website-performance/",
+      ctaLabel: "Check speed optimization",
+    },
+  ],
+  "meta-ads-andromeda-creative-targeting-capi-2027": [
+    {
+      eyebrow: "Accountable Paid Social",
+      title: "Paid Advertising Management",
+      summary: "Advantage+ Meta, TikTok, and Google Search campaigns backed by server-side CAPI deduplication and CRM revenue sync.",
+      href: "/services/digital-marketing/paid-advertising/",
+      ctaLabel: "Explore paid advertising",
+    },
+    {
+      eyebrow: "Pipeline Conversion Rate",
+      title: "Conversion Rate Optimization",
+      summary: "Structured funnel testing, lead-qualification UX, and attribution engineering that turn paid clicks into SQLs.",
+      href: "/services/digital-marketing/conversion-optimisation/",
+      ctaLabel: "Review CRO services",
+    },
+    {
+      eyebrow: "Message-Matched Funnels",
+      title: "Landing Page Development",
+      summary: "Sub-second campaign landing pages built specifically to mirror paid creative hooks and lower blended CPA.",
+      href: "/services/web-development/landing-page-development/",
+      ctaLabel: "See landing page builds",
+    },
+  ],
+  "social-search-optimization-b2b-short-form-video-2027": [
+    {
+      eyebrow: "Multi-Platform Growth",
+      title: "Social Media Marketing",
+      summary: "End-to-end monthly posts, short-form reels, Social SEO captions, and analytics across 2 to 5+ platforms ($999–$2,499/mo).",
+      href: "/services/digital-marketing/social-media-marketing/",
+      ctaLabel: "View social media packages",
+    },
+    {
+      eyebrow: "Kinetic Visual Proof",
+      title: "Video Animation & Motion",
+      summary: "2D/3D product motion graphics, UI callouts, and high-retention explainers built for vertical social feeds.",
+      href: "/services/video/video-animation/",
+      ctaLabel: "Explore video animation",
+    },
+    {
+      eyebrow: "Single-Source Repurposing",
+      title: "Content Marketing Strategy",
+      summary: "Turn flagship technical guides into serialized video scripts, carousels, and executive LinkedIn demand engines.",
+      href: "/services/digital-marketing/content-marketing/",
+      ctaLabel: "See content marketing",
+    },
+  ],
   "best-enterprise-seo-agencies-comparison": [
     {
       eyebrow: "Enterprise Search Pillar",
@@ -369,24 +484,26 @@ export function getRelatedPostsForBlog(
   posts: readonly BlogPost[],
   count = 3
 ): BlogPost[] {
-  const currentIdx = posts.findIndex((p) => p.slug === currentSlug);
-  const sameCategory = posts.filter((p) => p.slug !== currentSlug && p.categorySlug === categorySlug);
+  const currentIdx = Math.max(0, posts.findIndex((p) => p.slug === currentSlug));
+  const allInCategory = posts.filter((p) => p.categorySlug === categorySlug);
+  const catRank = Math.max(0, allInCategory.findIndex((p) => p.slug === currentSlug));
+  const sameCategory = allInCategory.filter((p) => p.slug !== currentSlug);
   const otherCategory = posts.filter((p) => p.slug !== currentSlug && p.categorySlug !== categorySlug);
 
-  // Deterministically rotate within the same category so all 22 posts receive balanced Cluster -> Cluster links
+  // Rotate by within-category rank so every post in every category is guaranteed balanced Cluster -> Cluster links
   const rotatedSame =
     sameCategory.length > 0
       ? [
-          ...sameCategory.slice(Math.max(0, currentIdx) % sameCategory.length),
-          ...sameCategory.slice(0, Math.max(0, currentIdx) % sameCategory.length),
+          ...sameCategory.slice(catRank % sameCategory.length),
+          ...sameCategory.slice(0, catRank % sameCategory.length),
         ]
       : [];
 
   const rotatedOther =
     otherCategory.length > 0
       ? [
-          ...otherCategory.slice(Math.max(0, currentIdx) % otherCategory.length),
-          ...otherCategory.slice(0, Math.max(0, currentIdx) % otherCategory.length),
+          ...otherCategory.slice(currentIdx % otherCategory.length),
+          ...otherCategory.slice(0, currentIdx % otherCategory.length),
         ]
       : [];
 
@@ -402,29 +519,29 @@ export function getRelatedPostsForBlog(
 
 const industryBlogSlugMap: Record<string, string[]> = {
   fashion: [
+    "ecommerce-seo-catalog-architecture-2027",
     "top-nextjs-development-agencies-ecommerce",
     "why-reddit-hates-headless-shopify",
-    "agentic-commerce-guide",
   ],
   retail: [
-    "nextjs-replacing-headless-shopify-enterprise-ecommerce",
+    "ecommerce-seo-catalog-architecture-2027",
+    "meta-ads-andromeda-creative-targeting-capi-2027",
     "agentic-commerce-guide",
-    "google-ads-ai-max-guide",
   ],
   "professional-services": [
+    "google-ai-mode-seo-playbook-2027",
     "best-enterprise-seo-agencies-comparison",
     "best-b2b-seo-agencies-reddit-reviews",
-    "b2b-saas-seo-strategy",
   ],
   "real-estate": [
     "local-seo-for-franchises-multi-location",
+    "social-search-optimization-b2b-short-form-video-2027",
     "how-to-redesign-a-website-without-losing-seo",
-    "cost-of-poor-core-web-vitals-inp",
   ],
   technology: [
+    "nextjs-16-use-cache-ppr-enterprise-seo",
     "b2b-saas-seo-strategy",
-    "top-web-development-agencies-reddit-consensus",
-    "generative-engine-optimization-geo-guide",
+    "google-ai-mode-seo-playbook-2027",
   ],
   hospitality: [
     "local-seo-for-franchises-multi-location",

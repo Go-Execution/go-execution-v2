@@ -1,3 +1,6 @@
+import { blogPosts2027PartA } from "./blog-posts-2027-a";
+import { blogPosts2027PartB } from "./blog-posts-2027-b";
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -24,6 +27,8 @@ export type BlogPost = {
 };
 
 export const blogPosts: readonly BlogPost[] = [
+  ...blogPosts2027PartA,
+  ...blogPosts2027PartB,
   {
     slug: "google-ads-ai-max-guide",
     image: "/images/blog/google-ads-ai-max-guide.webp",
