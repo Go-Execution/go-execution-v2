@@ -9,6 +9,121 @@ export type PillarServiceLink = {
 };
 
 const blogPillarOverrides: Record<string, PillarServiceLink[]> = {
+  "sanity-vs-payload-cms-enterprise-nextjs-2027": [
+    {
+      eyebrow: "Bespoke Architecture",
+      title: "Custom Web Development",
+      summary: "100% client-owned Next.js, Sanity, and Payload CMS platforms architected directly by senior Dallas engineers.",
+      href: "/services/web-development/custom-web-development/",
+      ctaLabel: "Explore custom web builds",
+    },
+    {
+      eyebrow: "Modern React Stack",
+      title: "Next.js Development",
+      summary: "Server Components, Local API integration, on-demand tag revalidation, and edge caching for sub-second speed.",
+      href: "/services/web-development/nextjs-development/",
+      ctaLabel: "See Next.js development",
+    },
+    {
+      eyebrow: "Technical Crawl Health",
+      title: "Technical SEO Engineering",
+      summary: "Schema validation, automated sitemaps, CMS redirect collections, and zero-drop headless migrations.",
+      href: "/services/seo/technical-seo/",
+      ctaLabel: "Inspect technical SEO",
+    },
+  ],
+  "tailwind-css-v4-enterprise-design-systems-2027": [
+    {
+      eyebrow: "Sub-Second Core Web Vitals",
+      title: "Website Performance Optimization",
+      summary: "Zero-runtime CSS architecture, bundle pruning, and mobile LCP/INP engineering that pass CrUX thresholds.",
+      href: "/services/web-development/website-performance/",
+      ctaLabel: "Audit website speed",
+    },
+    {
+      eyebrow: "Enterprise Frontend",
+      title: "Custom Web Development",
+      summary: "Maintainable, accessible design systems and full-stack Next.js platforms built for rapid team iteration.",
+      href: "/services/web-development/custom-web-development/",
+      ctaLabel: "Explore web engineering",
+    },
+    {
+      eyebrow: "Modern React UI",
+      title: "Next.js Web Platforms",
+      summary: "Pure React Server Components paired with CSS-first @theme design tokens and inline critical CSS.",
+      href: "/services/web-development/nextjs-development/",
+      ctaLabel: "View Next.js engineering",
+    },
+  ],
+  "high-converting-b2b-landing-page-architecture-2027": [
+    {
+      eyebrow: "Conversion Engineering",
+      title: "Landing Page Development",
+      summary: "Sub-second, message-matched B2B landing pages starting at $499 with built-in server-side CRM attribution.",
+      href: "/services/web-development/landing-page-development/",
+      ctaLabel: "Explore landing pages",
+    },
+    {
+      eyebrow: "Pipeline Velocity",
+      title: "Conversion Rate Optimization",
+      summary: "100-point conversion readiness diagnostics, funnel friction removal, and SQL-measured experimentation.",
+      href: "/services/digital-marketing/conversion-optimisation/",
+      ctaLabel: "Review CRO services",
+    },
+    {
+      eyebrow: "Speed Benchmarks",
+      title: "Website Performance Optimization",
+      summary: "Eliminate render-blocking assets and mobile layout shifts so paid clicks convert before bouncing.",
+      href: "/services/web-development/website-performance/",
+      ctaLabel: "Check speed services",
+    },
+  ],
+  "b2b-conversion-rate-optimization-account-funnels-2027": [
+    {
+      eyebrow: "Pipeline-First CRO",
+      title: "Conversion Rate Optimization",
+      summary: "Account-level funnel audits, objection-clearing UX, and CRM-verified conversion lifts for B2B growth teams.",
+      href: "/services/digital-marketing/conversion-optimisation/",
+      ctaLabel: "Explore B2B CRO",
+    },
+    {
+      eyebrow: "Full-Funnel Acquisition",
+      title: "Digital Marketing Strategy",
+      summary: "Coordinated paid media, lifecycle conversion architecture, and measurable revenue attribution under one roof.",
+      href: "/services/digital-marketing/",
+      ctaLabel: "View digital marketing",
+    },
+    {
+      eyebrow: "High-Intent Destinations",
+      title: "Landing Page Development",
+      summary: "Dedicated campaign landing pages engineered to match ad hooks, clarify pricing, and accelerate booked calls.",
+      href: "/services/web-development/landing-page-development/",
+      ctaLabel: "See landing page builds",
+    },
+  ],
+  "first-party-data-b2b-email-multi-touch-attribution-2027": [
+    {
+      eyebrow: "Connected Growth Stack",
+      title: "Digital Marketing Services",
+      summary: "First-party attribution, lifecycle nurture workflows, and omnichannel demand capture tied to closed revenue.",
+      href: "/services/digital-marketing/",
+      ctaLabel: "Explore digital marketing",
+    },
+    {
+      eyebrow: "Server-Side Paid Signals",
+      title: "Paid Advertising Management",
+      summary: "Google Ads OCI, Meta CAPI, and TikTok Events API wired straight to qualified CRM pipeline milestones.",
+      href: "/services/digital-marketing/paid-advertising/",
+      ctaLabel: "Review paid advertising",
+    },
+    {
+      eyebrow: "Lifecycle Authority",
+      title: "Content Marketing Strategy",
+      summary: "High-utility editorial guides and behavioral nurture assets that keep long-cycle B2B accounts engaged.",
+      href: "/services/digital-marketing/content-marketing/",
+      ctaLabel: "See content marketing",
+    },
+  ],
   "google-ai-mode-seo-playbook-2027": [
     {
       eyebrow: "AI Search & Enterprise SEO",

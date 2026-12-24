@@ -416,6 +416,155 @@ export const blogPostQnaPartB: Record<string, readonly QnaItem[]> = {
       link: { label: "Explore content marketing programs", href: "/services/digital-marketing/content-marketing/" },
     },
   ],
+  "sanity-vs-payload-cms-enterprise-nextjs-2027": [
+    {
+      question: "When should an enterprise team choose Sanity over Payload CMS?",
+      answer:
+        "Choose Sanity when distributed editorial teams need real-time multiplayer editing, click-to-edit visual Presentation previews, scheduled multi-page Content Releases, and a fully managed cloud Content Lake powering multiple web and mobile apps.",
+      link: { label: "Explore custom web development", href: "/services/web-development/custom-web-development/" },
+    },
+    {
+      question: "What makes Payload CMS different for Next.js engineering teams?",
+      answer:
+        "Payload installs directly inside your Next.js App Router repository and connects to your own PostgreSQL or MongoDB database via a zero-HTTP Local API, eliminating external network hops and per-seat SaaS fees.",
+      link: { label: "See enterprise Next.js engineering", href: "/services/web-development/nextjs-development/" },
+    },
+    {
+      question: "Which headless CMS is better for HIPAA, SOC 2, or strict VPC data residency?",
+      answer:
+        "Payload CMS gives regulated organizations immediate data sovereignty because all records, files, and auth layers run inside your existing AWS, GCP, or Azure VPC. Sanity also supports SOC 2 and custom enterprise residency tiers.",
+    },
+    {
+      question: "Do Sanity and Payload both support instant SEO revalidation on Next.js 16?",
+      answer:
+        "Yes. Sanity webhooks and Payload afterChange hooks both trigger Next.js revalidateTag or updateTag calls directly, refreshing edge-cached pages and XML sitemaps within seconds of every editorial publish.",
+    },
+    {
+      question: "How long does a custom Next.js + Sanity or Payload migration take?",
+      answer:
+        "Most structured corporate and B2B marketing migrations launch in 5 to 8 weeks, covering content schema modeling, redirect mapping, visual preview wiring, and zero-drop staging SEO verification.",
+      link: { label: "View transparent website pricing", href: "/pricing/" },
+    },
+  ],
+  "tailwind-css-v4-enterprise-design-systems-2027": [
+    {
+      question: "What is the biggest architectural upgrade in Tailwind CSS v4?",
+      answer:
+        "Tailwind v4 replaces JavaScript configuration files with a CSS-first @theme directive and the Rust-powered Oxide engine, exposing every design token natively as CSS variables while running incremental builds in microseconds.",
+      link: { label: "Explore website performance engineering", href: "/services/web-development/website-performance/" },
+    },
+    {
+      question: "Why does Tailwind CSS v4 outperform runtime CSS-in-JS on Core Web Vitals?",
+      answer:
+        "Runtime CSS-in-JS libraries ship extra client JavaScript and inject styles on the main thread during hydration. Tailwind v4 compiles to static CSS with zero browser runtime, cutting bundle size and improving mobile INP.",
+    },
+    {
+      question: "Does Tailwind CSS v4 support container queries without installing plugins?",
+      answer:
+        "Yes. Native @container queries, OKLCH wide-gamut colors, and @starting-style entry transitions ship built into Tailwind v4 core, letting reusable components adapt cleanly to parent grid slots.",
+    },
+    {
+      question: "What breaking changes should teams audit before upgrading from Tailwind v3?",
+      answer:
+        "Check browser support baselines (Chrome 111+, Safari 16.4+, Firefox 128+) and audit bare border utilities, which now default to currentColor instead of light gray, before promoting v4 builds to production.",
+    },
+    {
+      question: "How does Tailwind v4 work with Next.js React Server Components?",
+      answer:
+        "Tailwind v4 requires zero ThemeProvider context or client wrappers, allowing 100% of presentational layout and design-system components to stay pure Server Components and pair cleanly with inline critical CSS.",
+      link: { label: "Inspect custom Next.js builds", href: "/services/web-development/nextjs-development/" },
+    },
+  ],
+  "high-converting-b2b-landing-page-architecture-2027": [
+    {
+      question: "What is a realistic conversion rate for a B2B landing page in 2027?",
+      answer:
+        "Benchmarks depend on commitment level: high-intent demo or consultation pages typically convert at 1% to 5%, interactive audits or webinars convert at 4% to 15%, and targeted lead magnets convert at 5% to 20%.",
+      link: { label: "Explore custom landing page builds", href: "/services/web-development/landing-page-development/" },
+    },
+    {
+      question: "Why should B2B landing pages be engineered for AI summarizers as well as humans?",
+      answer:
+        "Executives increasingly use browser AI assistants to summarize vendor pages before booking calls. Rendering deliverables, pricing ranges, and proof in selectable plain HTML ensures accurate summaries instead of missed PNG text.",
+    },
+    {
+      question: "What is the minimum Conversion Readiness score before running A/B tests?",
+      answer:
+        "Pages scoring below 70 out of 100 have structural defects—unclear headlines, slow mobile speed, or weak message match. Fix foundational UX and clarity blockers first before spending traffic on split tests.",
+      link: { label: "Review conversion optimization services", href: "/services/digital-marketing/conversion-optimisation/" },
+    },
+    {
+      question: "How many form fields should a high-converting B2B consultation form have?",
+      answer:
+        "Stick to 4 or 5 high-signal fields—typically Name, Work Email, Phone, Service Interest, and Project Context—capturing routing intent cleanly without creating unnecessary friction on mobile screens.",
+    },
+    {
+      question: "How much does a custom high-converting B2B landing page from Go Execution cost?",
+      answer:
+        "Focused single-page builds start at $499, with multi-variant paid-campaign funnels, custom Next.js speed engineering, and server-side CRM tracking scoped upfront at fixed milestone pricing.",
+      link: { label: "Check transparent landing page pricing", href: "/pricing/" },
+    },
+  ],
+  "b2b-conversion-rate-optimization-account-funnels-2027": [
+    {
+      question: "Why do traditional button-color A/B tests fail on most B2B websites?",
+      answer:
+        "B2B service pages rarely have enough single-page volume for cosmetic micro-tests to reach statistical confidence quickly. Structural improvements—transparent pricing, clearer proof, and lower form friction—deliver far bigger pipeline gains.",
+      link: { label: "Explore B2B CRO services", href: "/services/digital-marketing/conversion-optimisation/" },
+    },
+    {
+      question: "What is account-level CRO and why does it matter for B2B deals?",
+      answer:
+        "Account-level CRO tracks how multiple stakeholders from the same target company research your pricing, case studies, and technical pages across weeks, optimizing the full buying-committee journey rather than one isolated session.",
+    },
+    {
+      question: "Should B2B agencies and SaaS brands publish pricing ranges on their website?",
+      answer:
+        "Yes. Publishing clear starting tiers or transparent ranges builds immediate trust with qualified enterprise buyers while filtering out misaligned inquiries before they consume sales calendar time.",
+      link: { label: "See Go Execution's transparent pricing", href: "/pricing/" },
+    },
+    {
+      question: "What metric should replace raw form-submit rate in B2B CRO reporting?",
+      answer:
+        "Measure Sales Qualified Lead (SQL) rate, consultation show rate, and qualified pipeline generated per 1,000 sessions. A form tweak that lifts raw leads while cutting qualification quality destroys ROI.",
+    },
+    {
+      question: "What are progressive micro-commitments on a B2B website?",
+      answer:
+        "Micro-commitments give mid-funnel visitors low-friction next steps—like viewing transparent pricing, scanning an audit rubric, or reading technical case proof—alongside your primary consultation CTA so prospects stay engaged.",
+      link: { label: "Book a B2B CRO diagnostic", href: "/contact/" },
+    },
+  ],
+  "first-party-data-b2b-email-multi-touch-attribution-2027": [
+    {
+      question: "Why are email open rates no longer reliable for B2B marketing decisions?",
+      answer:
+        "Apple Mail Privacy Protection and corporate security scanners automatically pre-fetch tracking pixels, inflating open rates artificially. Judge lifecycle email performance strictly by verified link clicks, replies, and influenced CRM pipeline.",
+      link: { label: "Explore full-funnel digital marketing", href: "/services/digital-marketing/" },
+    },
+    {
+      question: "What email authentication records are mandatory for B2B deliverability in 2027?",
+      answer:
+        "Configure aligned SPF, 2048-bit DKIM signing, and DMARC enforcement, and run automated marketing sequences on a dedicated sending subdomain to isolate and protect your primary corporate domain reputation.",
+    },
+    {
+      question: "What is the difference between first-party data and zero-party data?",
+      answer:
+        "First-party data is behavioral telemetry collected on your owned site—page views, server events, and CRM history—while zero-party data is intent a buyer explicitly shares through service selectors, briefs, or preference centers.",
+    },
+    {
+      question: "Why should B2B teams combine CRM multi-touch tracking with self-reported attribution?",
+      answer:
+        "Analytics scripts track UTM parameters and ad click IDs well, but miss dark-social and AI discovery like Google AI Mode or Reddit discussions. One optional self-reported form question closes that visibility gap cleanly.",
+      link: { label: "See paid advertising & CAPI tracking", href: "/services/digital-marketing/paid-advertising/" },
+    },
+    {
+      question: "Should B2B companies aggressively auto-delete unengaged email subscribers after 60 days?",
+      answer:
+        "Not blindly. Enterprise buying cycles often span 6 to 12 months. Move dormant contacts onto a lower-frequency, high-signal quarterly insight sequence instead of wiping warm future accounts prematurely.",
+      link: { label: "Review content marketing programs", href: "/services/digital-marketing/content-marketing/" },
+    },
+  ],
 };
 
 export const blogMetaOverrides: Record<string, { seoTitle: string; excerpt: string }> = {

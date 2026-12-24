@@ -1,5 +1,7 @@
 import { blogPosts2027PartA } from "./blog-posts-2027-a";
 import { blogPosts2027PartB } from "./blog-posts-2027-b";
+import { blogPosts2027PartC } from "./blog-posts-2027-c";
+import { blogPosts2027PartD } from "./blog-posts-2027-d";
 
 export type BlogPost = {
   slug: string;
@@ -27,6 +29,8 @@ export type BlogPost = {
 };
 
 export const blogPosts: readonly BlogPost[] = [
+  ...blogPosts2027PartC,
+  ...blogPosts2027PartD,
   ...blogPosts2027PartA,
   ...blogPosts2027PartB,
   {
